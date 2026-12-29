@@ -1,6 +1,7 @@
+from app.extensions import db
 from functools import wraps
 
-from flask import request, jsonify, g, current_app
+from flask import request, jsonify, g, current_app, session, redirect, url_for, flash
 from firebase_admin import auth as firebase_auth
 
 from app.models.user import User
@@ -82,5 +83,28 @@ def admin_required(func):
             }), 403
 
         return func(*args, **kwargs)
+
+    return wrapper
+
+
+def admin_page_required(view_func):
+    @wraps(view_func)
+    def wrapper(*args, **kwargs):
+        user_id = session.get("user_id")
+
+        if not user_id:
+            return redirect(url_for("admin.login_page"))
+
+        user = db.session.get(User, user_id)
+
+        if not user or not user.is_active:
+            session.clear()
+            return redirect(url_for("admin.login_page"))
+
+        if user.role != "admin":
+            session.clear()
+            return redirect(url_for("admin.login_page"))
+
+        return view_func(*args, **kwargs)
 
     return wrapper

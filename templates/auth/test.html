@@ -1,0 +1,24 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>PokeForge Firebase Test</title>
+</head>
+<body>
+    <h1>Firebase Connection Test</h1>
+
+    <button id="testFirebase">Test Firebase</button>
+
+    <pre id="result"></pre>
+
+    <script type="module">
+        import { auth } from "/static/js/firebase-config.js";
+
+        document.getElementById("testFirebase").addEventListener("click", () => {
+            document.getElementById("result").textContent =
+                auth.app.options.projectId;
+        });
+    </script>
+</body>
+</html>

@@ -4,10 +4,18 @@ from app.auth.firebase import init_firebase
 from app.config import Config
 from app.extensions import db, migrate, cors
 from app.routes import register_routes
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent.parent
 
 
 def create_app(config_class=Config):
-    flask_app = Flask(__name__, instance_relative_config=True)
+    flask_app = Flask(
+    __name__,
+    instance_relative_config=True,
+    template_folder=str(BASE_DIR / "templates"),
+    static_folder=str(BASE_DIR / "static")
+)
 
     flask_app.config.from_object(config_class)
 

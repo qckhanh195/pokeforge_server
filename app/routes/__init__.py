@@ -3,6 +3,7 @@ from app.routes.pokemon import pokemon_bp
 from app.routes.game_data import game_data_bp
 from app.routes.featured_teams import featured_teams_bp
 from app.routes.auth import auth_bp
+from app.routes.admin import admin_bp
 
 
 def register_routes(flask_app):
@@ -29,4 +30,9 @@ def register_routes(flask_app):
     flask_app.register_blueprint(
         auth_bp,
         url_prefix="/api/v1/auth"
+    )
+
+    flask_app.register_blueprint(
+        admin_bp,
+        url_prefix="/admin"
     )

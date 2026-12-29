@@ -1,4 +1,4 @@
-from flask import Blueprint, jsonify, g, current_app, request
+from flask import Blueprint, jsonify, g, current_app, request, session
 from firebase_admin import auth as firebase_auth
 
 from app.auth.service import (
@@ -40,6 +40,10 @@ def sync_account():
         )
 
         user = sync_user_from_firebase(decoded_token)
+        
+        session.clear()
+        session["user_id"] = user.id
+        session.permanent = True
 
         return jsonify({
             "status": "success",
