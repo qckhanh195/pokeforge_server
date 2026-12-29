@@ -16,13 +16,13 @@ function buildFetchError(err, url) {
     const isHttpApi = /^http:\/\//i.test(url);
     if (isHttpsPage && isHttpApi) {
       const e = new Error(
-        `Không thể gọi API HTTP (${url}) từ trang HTTPS (bị trình duyệt chặn Mixed Content). Hãy dùng URL backend HTTPS trong "Cấu hình API Server".`
+        `Không thể gọi API HTTP (${url}) từ trang HTTPS (bị trình duyệt chặn Mixed Content).`
       );
       e.code = "pf/mixed-content";
       return e;
     }
     const e = new Error(
-      `Không kết nối được tới API (${url}). Hãy kiểm tra server đang chạy, bật CORS, hoặc đổi URL trong "Cấu hình API Server".`
+      `Không kết nối được tới máy chủ API (${url}). Vui lòng kiểm tra server đang chạy và cấu hình CORS.`
     );
     e.code = "pf/network-error";
     return e;

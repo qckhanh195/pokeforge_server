@@ -73,27 +73,7 @@
           </button>
         </form>
 
-        <div style="margin-top:18px;border-top:1px solid var(--pf-border);padding-top:14px;">
-          <button type="button" id="toggleApiConfig" class="pf-btn pf-btn-outline pf-btn-sm" style="width:100%;">
-            Cấu hình API Server
-          </button>
-
-          <div id="apiConfigBox" class="d-none" style="margin-top:12px;">
-            <label for="apiBaseInput" style="display:block;font-size:12px;font-weight:600;color:var(--pf-ink-2);margin-bottom:5px;">
-              Backend API Base URL
-            </label>
-            <input type="url" id="apiBaseInput" class="pf-input pf-mono" style="width:100%;font-size:12px;" placeholder="https://api.yourdomain.com/api/v1">
-            <div style="display:flex;gap:8px;margin-top:8px;">
-              <button type="button" id="saveApiBtn" class="pf-btn pf-btn-primary pf-btn-sm" style="flex:1;">Lưu URL</button>
-              <button type="button" id="resetApiBtn" class="pf-btn pf-btn-outline pf-btn-sm">Mặc định</button>
-            </div>
-            <p style="margin:8px 0 0;font-size:11.5px;color:var(--pf-muted);">
-              Nếu mở trên GitHub Pages (HTTPS), backend bắt buộc phải dùng HTTPS và bật CORS.
-            </p>
-          </div>
-        </div>
-
-        <p style="margin:16px 0 0;text-align:center;font-size:12px;color:var(--pf-muted);">
+        <p style="margin:20px 0 0;text-align:center;font-size:12px;color:var(--pf-muted);">
           PokeForge Admin · GitHub Pages
         </p>
       </main>
@@ -105,47 +85,12 @@
       login,
       sendVerificationEmail
     } from "./assets/js/auth.js";
-    import {
-      DASHBOARD_PAGE,
-      getApiBase,
-      setApiBase,
-      resetApiBase
-    } from "./assets/js/config.js";
+    import { DASHBOARD_PAGE } from "./assets/js/config.js";
 
     const form = document.getElementById("loginForm");
     const button = document.getElementById("loginButton");
     const errorMessage = document.getElementById("errorMessage");
     const resendButton = document.getElementById("resendVerificationButton");
-
-    const toggleApiConfig = document.getElementById("toggleApiConfig");
-    const apiConfigBox = document.getElementById("apiConfigBox");
-    const apiBaseInput = document.getElementById("apiBaseInput");
-    const saveApiBtn = document.getElementById("saveApiBtn");
-    const resetApiBtn = document.getElementById("resetApiBtn");
-
-    apiBaseInput.value = getApiBase();
-
-    toggleApiConfig.addEventListener("click", () => {
-      apiConfigBox.classList.toggle("d-none");
-    });
-
-    saveApiBtn.addEventListener("click", () => {
-      try {
-        const saved = setApiBase(apiBaseInput.value);
-        apiBaseInput.value = saved;
-        errorMessage.textContent = `Đã lưu API URL: ${saved}`;
-        errorMessage.className = "pf-alert pf-alert-success";
-      } catch (err) {
-        errorMessage.textContent = err.message;
-        errorMessage.className = "pf-alert pf-alert-danger";
-      }
-    });
-
-    resetApiBtn.addEventListener("click", () => {
-      apiBaseInput.value = resetApiBase();
-      errorMessage.textContent = `Đã đặt lại API URL mặc định: ${apiBaseInput.value}`;
-      errorMessage.className = "pf-alert pf-alert-success";
-    });
 
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
@@ -178,9 +123,6 @@
 
         if (error.code === "auth/email-not-verified") {
           resendButton.classList.remove("d-none");
-        }
-        if (error.code === "pf/mixed-content" || error.code === "pf/network-error") {
-          apiConfigBox.classList.remove("d-none");
         }
 
       } finally {

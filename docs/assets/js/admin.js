@@ -1,4 +1,4 @@
-﻿import {
+import {
   observeAuth,
   getCurrentUser,
   logout
@@ -9,10 +9,10 @@ const API_BASE = API_BASE_URL;
 
 const SECTION_TITLES = {
   dashboard: "Dashboard",
-  pokemon: "Quáº£n lÃ½ PokÃ©mon",
-  moves: "ChiÃªu thá»©c (Moves)",
-  abilities: "Äáº·c tÃ­nh (Abilities)",
-  items: "Váº­t pháº©m (Items)",
+  pokemon: "Quản lý Pokémon",
+  moves: "Chiêu thức (Moves)",
+  abilities: "Đặc tính (Abilities)",
+  items: "Vật phẩm (Items)",
   meta: "Types & Natures",
   "featured-teams": "Featured Teams",
   system: "Users & System"
@@ -125,7 +125,7 @@ function esc(value) {
 }
 
 function fmtNum(n) {
-  return typeof n === "number" ? n.toLocaleString("vi-VN") : "â€”";
+  return typeof n === "number" ? n.toLocaleString("vi-VN") : "—";
 }
 
 function padId(n) {
@@ -133,15 +133,15 @@ function padId(n) {
 }
 
 function formatHeight(val) {
-  return val !== null && val !== undefined && val !== "" ? `${Number(val)} m` : "â€”";
+  return val !== null && val !== undefined && val !== "" ? `${Number(val)} m` : "—";
 }
 
 function formatWeight(val) {
-  return val !== null && val !== undefined && val !== "" ? `${Number(val)} kg` : "â€”";
+  return val !== null && val !== undefined && val !== "" ? `${Number(val)} kg` : "—";
 }
 
 function formatDateTime(iso) {
-  if (!iso) return "â€”";
+  if (!iso) return "—";
   try {
     return new Date(iso).toLocaleString("vi-VN");
   } catch {
@@ -197,9 +197,9 @@ function renderSingleTypePill(name, color = null, iconUrl = null) {
 }
 
 function typePill(t, typeIconsFromRecord = []) {
-  if (!t) return '<span class="pf-badge pf-badge-gray">â€”</span>';
+  if (!t) return '<span class="pf-badge pf-badge-gray">—</span>';
   const rawName = String(t.name ?? "").trim();
-  if (!rawName) return '<span class="pf-badge pf-badge-gray">â€”</span>';
+  if (!rawName) return '<span class="pf-badge pf-badge-gray">—</span>';
 
   const parts = rawName.split(/\s+/).filter(Boolean);
   if (parts.length > 1 && parts.every((p) => CORE_TYPES.has(p.toLowerCase()))) {
@@ -215,12 +215,12 @@ function renderPokemonTypes(p) {
   const urls = Array.isArray(p.image_urls) ? p.image_urls : [];
   const typeIcons = urls.filter(isTypeIconUrl);
   const types = Array.isArray(p.types) ? p.types : [];
-  if (!types.length) return '<span class="pf-badge pf-badge-gray">â€”</span>';
+  if (!types.length) return '<span class="pf-badge pf-badge-gray">—</span>';
   return types.map((t) => typePill(t, typeIcons)).join("");
 }
 
 function categoryPill(category) {
-  if (!category) return '<span class="pf-badge pf-badge-gray">â€”</span>';
+  if (!category) return '<span class="pf-badge pf-badge-gray">—</span>';
   const key = String(category).trim().toLowerCase();
   const meta = CATEGORY_META[key];
   if (!meta) return `<span class="pf-badge pf-badge-gray">${esc(category)}</span>`;
@@ -279,7 +279,7 @@ function renderPagination(containerId, pagination, onPage) {
   const el = document.getElementById(containerId);
   if (!el) return;
   if (!pagination || pagination.total === 0) {
-    el.innerHTML = "<span>KhÃ´ng cÃ³ dá»¯ liá»‡u</span>";
+    el.innerHTML = "<span>Không có dữ liệu</span>";
     return;
   }
 
@@ -287,9 +287,9 @@ function renderPagination(containerId, pagination, onPage) {
   const end = Math.min(pagination.page * pagination.per_page, pagination.total);
 
   el.innerHTML = `
-    <span>Hiá»ƒn thá»‹ <strong class="pf-mono">${start}â€“${end}</strong> / <strong class="pf-mono">${fmtNum(pagination.total)}</strong> báº£n ghi</span>
+    <span>Hiển thị <strong class="pf-mono">${start}–${end}</strong> / <strong class="pf-mono">${fmtNum(pagination.total)}</strong> bản ghi</span>
     <div class="pf-pagination-controls">
-      <button type="button" class="pf-btn pf-btn-outline pf-btn-sm" data-dir="prev" ${pagination.has_prev ? "" : "disabled"}>TrÆ°á»›c</button>
+      <button type="button" class="pf-btn pf-btn-outline pf-btn-sm" data-dir="prev" ${pagination.has_prev ? "" : "disabled"}>Trước</button>
       <span class="pf-mono" style="padding:0 6px;">${pagination.page} / ${pagination.pages || 1}</span>
       <button type="button" class="pf-btn pf-btn-outline pf-btn-sm" data-dir="next" ${pagination.has_next ? "" : "disabled"}>Sau</button>
     </div>
@@ -303,7 +303,7 @@ function renderPagination(containerId, pagination, onPage) {
 // Generic CRUD Modal
 // =========================================================================
 
-function openCrudModal(title, fieldsHtml, onSubmit, saveLabel = "LÆ°u thay Ä‘á»•i") {
+function openCrudModal(title, fieldsHtml, onSubmit, saveLabel = "Lưu thay đổi") {
   const modal = document.getElementById("crudModal");
   document.getElementById("crudModalTitle").textContent = title;
   document.getElementById("crudModalBody").innerHTML = fieldsHtml;
@@ -414,7 +414,7 @@ async function loadHealth() {
       badge.className = "pf-badge pf-badge-green";
       badge.textContent = "Online";
     }
-    if (sysStatus) sysStatus.textContent = `${json.database || "SQLite"} â€” Connected`;
+    if (sysStatus) sysStatus.textContent = `${json.database || "SQLite"} — Connected`;
   } catch (err) {
     if (badge) {
       badge.className = "pf-badge pf-badge-red";
@@ -436,8 +436,8 @@ async function loadDashboardStats() {
     document.getElementById("statMoves").textContent = fmtNum(ds.moves);
     document.getElementById("statAbilities").textContent = fmtNum(ds.abilities);
     document.getElementById("statItems").textContent = fmtNum(ds.items);
-    document.getElementById("statTypesMeta").textContent = `Há»‡ nguyÃªn tá»‘: ${fmtNum(ds.types)}`;
-    document.getElementById("statNaturesMeta").textContent = `TÃ­nh cÃ¡ch (Natures): ${fmtNum(ds.natures)}`;
+    document.getElementById("statTypesMeta").textContent = `Hệ nguyên tố: ${fmtNum(ds.types)}`;
+    document.getElementById("statNaturesMeta").textContent = `Tính cách (Natures): ${fmtNum(ds.natures)}`;
 
     document.getElementById("navCountPokemon").textContent = fmtNum(ds.pokemon);
     document.getElementById("navCountMoves").textContent = fmtNum(ds.moves);
@@ -457,7 +457,7 @@ async function loadDashboardStats() {
     document.getElementById("statNaturesCount").textContent = fmtNum(ds.natures);
 
     document.getElementById("sysUsersTotal").textContent = fmtNum(us.total);
-    document.getElementById("sysUsersSplit").textContent = `Admin: ${fmtNum(us.admins)} Â· User: ${fmtNum(us.regular_users)}`;
+    document.getElementById("sysUsersSplit").textContent = `Admin: ${fmtNum(us.admins)} · User: ${fmtNum(us.regular_users)}`;
     document.getElementById("sysImportJobs").textContent = fmtNum(sy.import_jobs);
     document.getElementById("sysAuditLogs").textContent = fmtNum(sy.audit_logs);
     document.getElementById("sysUsersActive").textContent = fmtNum(us.active);
@@ -482,8 +482,8 @@ async function loadTypesCache() {
 
     const pokeSel = document.getElementById("pokeTypeFilter");
     const moveSel = document.getElementById("moveTypeFilter");
-    if (pokeSel) pokeSel.innerHTML = `<option value="">Táº¥t cáº£ há»‡ (Type)</option>${options}`;
-    if (moveSel) moveSel.innerHTML = `<option value="">Táº¥t cáº£ há»‡ (Type)</option>${options}`;
+    if (pokeSel) pokeSel.innerHTML = `<option value="">Tất cả hệ (Type)</option>${options}`;
+    if (moveSel) moveSel.innerHTML = `<option value="">Tất cả hệ (Type)</option>${options}`;
   } catch (err) {
     console.error("[ADMIN] Failed to load types:", err);
   }
@@ -514,7 +514,7 @@ async function loadDashboardPreview() {
     const data = await apiGet("/pokemon?page=1&per_page=8&sort=national_id&order=asc");
     const items = data.items || [];
     if (!items.length) {
-      container.innerHTML = '<div class="pf-state">ChÆ°a cÃ³ dá»¯ liá»‡u PokÃ©mon.</div>';
+      container.innerHTML = '<div class="pf-state">Chưa có dữ liệu Pokémon.</div>';
       return;
     }
 
@@ -531,7 +531,7 @@ async function loadDashboardPreview() {
       tile.addEventListener("click", () => openPokemonModal(tile.dataset.pokeId));
     });
   } catch (err) {
-    container.innerHTML = `<div class="pf-state">KhÃ´ng táº£i Ä‘Æ°á»£c PokÃ©mon: ${esc(err.message)}</div>`;
+    container.innerHTML = `<div class="pf-state">Không tải được Pokémon: ${esc(err.message)}</div>`;
   }
 }
 
@@ -541,7 +541,7 @@ async function loadDashboardPreview() {
 
 async function loadPokemon() {
   const tbody = document.getElementById("pokemonTableBody");
-  tbody.innerHTML = '<tr><td colspan="7" class="pf-state">Äang táº£i dá»¯ liá»‡u PokÃ©mon...</td></tr>';
+  tbody.innerHTML = '<tr><td colspan="7" class="pf-state">Đang tải dữ liệu Pokémon...</td></tr>';
 
   const q = new URLSearchParams({
     page: state.pokemon.page,
@@ -561,7 +561,7 @@ async function loadPokemon() {
     items.forEach((p) => state.cache.pokemon.set(String(p.id), p));
 
     if (!items.length) {
-      tbody.innerHTML = '<tr><td colspan="7" class="pf-state">KhÃ´ng tÃ¬m tháº¥y PokÃ©mon phÃ¹ há»£p.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="7" class="pf-state">Không tìm thấy Pokémon phù hợp.</td></tr>';
       renderPagination("pokemonPagination", data.pagination, () => {});
       return;
     }
@@ -583,7 +583,7 @@ async function loadPokemon() {
               <div>
                 <div class="pf-name-strong">${esc(p.name)}</div>
                 <div style="font-size:11.5px;color:var(--pf-muted);">
-                  ${esc(p.slug)}${galleryCount > 1 ? ` Â· <span class="pf-mono">${galleryCount} áº£nh</span>` : ""}
+                  ${esc(p.slug)}${galleryCount > 1 ? ` · <span class="pf-mono">${galleryCount} ảnh</span>` : ""}
                 </div>
               </div>
             </div>
@@ -594,8 +594,8 @@ async function loadPokemon() {
           <td>${rarityBadge}</td>
           <td class="no-row-click">
             <div class="pf-row-actions">
-              <button type="button" class="pf-btn pf-btn-outline pf-btn-sm" data-edit-poke="${p.id}">Sá»­a</button>
-              <button type="button" class="pf-btn pf-btn-danger-outline pf-btn-sm" data-del-poke="${p.id}">XoÃ¡</button>
+              <button type="button" class="pf-btn pf-btn-outline pf-btn-sm" data-edit-poke="${p.id}">Sửa</button>
+              <button type="button" class="pf-btn pf-btn-danger-outline pf-btn-sm" data-del-poke="${p.id}">Xoá</button>
             </div>
           </td>
         </tr>
@@ -612,7 +612,7 @@ async function loadPokemon() {
       btn.addEventListener("click", () => openPokemonForm(state.cache.pokemon.get(btn.dataset.editPoke)));
     });
     tbody.querySelectorAll("[data-del-poke]").forEach((btn) => {
-      btn.addEventListener("click", () => deleteEntity("pokemon", btn.dataset.delPoke, "PokÃ©mon", () => {
+      btn.addEventListener("click", () => deleteEntity("pokemon", btn.dataset.delPoke, "Pokémon", () => {
         loadPokemon();
         loadDashboardStats();
         loadDashboardPreview();
@@ -624,7 +624,7 @@ async function loadPokemon() {
       loadPokemon();
     });
   } catch (err) {
-    tbody.innerHTML = `<tr><td colspan="7" class="pf-state">Lá»—i táº£i dá»¯ liá»‡u: ${esc(err.message)}</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="7" class="pf-state">Lỗi tải dữ liệu: ${esc(err.message)}</td></tr>`;
   }
 }
 
@@ -635,7 +635,7 @@ function openPokemonForm(p = null) {
   const imageUrlsStr = Array.isArray(p?.image_urls) ? p.image_urls.join("\n") : "";
 
   openCrudModal(
-    isEdit ? `Sá»­a PokÃ©mon: ${p.name}` : "ThÃªm PokÃ©mon má»›i",
+    isEdit ? `Sửa Pokémon: ${p.name}` : "Thêm Pokémon mới",
     `
       <div class="pf-form-grid">
         <div class="pf-field">
@@ -643,27 +643,27 @@ function openPokemonForm(p = null) {
           <input class="pf-input" name="national_id" type="number" required value="${esc(p?.national_id ?? "")}">
         </div>
         <div class="pf-field">
-          <label>TÃªn PokÃ©mon *</label>
+          <label>Tên Pokémon *</label>
           <input class="pf-input" name="name" required value="${esc(p?.name ?? "")}">
         </div>
         <div class="pf-field full">
-          <label>Há»‡ (ngÄƒn cÃ¡ch báº±ng dáº¥u pháº©y, vd: Grass, Ice)</label>
+          <label>Hệ (ngăn cách bằng dấu phẩy, vd: Grass, Ice)</label>
           <input class="pf-input" name="types" placeholder="Grass, Ice" value="${esc(typesStr)}">
         </div>
         <div class="pf-field">
-          <label>Chiá»u cao (m)</label>
+          <label>Chiều cao (m)</label>
           <input class="pf-input" name="height" type="number" step="0.01" value="${esc(p?.height ?? "")}">
         </div>
         <div class="pf-field">
-          <label>CÃ¢n náº·ng (kg)</label>
+          <label>Cân nặng (kg)</label>
           <input class="pf-input" name="weight" type="number" step="0.01" value="${esc(p?.weight ?? "")}">
         </div>
         <div class="pf-field full">
-          <label>Image URL chÃ­nh</label>
+          <label>Image URL chính</label>
           <input class="pf-input" name="image_url" placeholder="https://..." value="${esc(p?.image_url ?? "")}">
         </div>
         <div class="pf-field full">
-          <label>Danh sÃ¡ch Image URLs (má»—i dÃ²ng 1 URL)</label>
+          <label>Danh sách Image URLs (mỗi dòng 1 URL)</label>
           <textarea class="pf-textarea" name="image_urls">${esc(imageUrlsStr)}</textarea>
         </div>
         <div class="pf-field"><label>HP</label><input class="pf-input" name="stat_hp" type="number" value="${esc(stats.hp ?? "")}"></div>
@@ -704,7 +704,7 @@ function openPokemonForm(p = null) {
         body,
         withAuth: true
       });
-      showToast(isEdit ? "ÄÃ£ cáº­p nháº­t PokÃ©mon" : "ÄÃ£ thÃªm PokÃ©mon má»›i");
+      showToast(isEdit ? "Đã cập nhật Pokémon" : "Đã thêm Pokémon mới");
       closeCrudModal();
       loadPokemon();
       loadDashboardStats();
@@ -720,7 +720,7 @@ async function openPokemonModal(id) {
   const pid = document.getElementById("modalPokeId");
 
   modal.classList.add("open");
-  body.innerHTML = '<div class="pf-state">Äang táº£i thÃ´ng tin PokÃ©mon...</div>';
+  body.innerHTML = '<div class="pf-state">Đang tải thông tin Pokémon...</div>';
 
   try {
     const p = await apiGet(`/pokemon/${id}`);
@@ -757,16 +757,16 @@ async function openPokemonModal(id) {
         <div style="flex:1;min-width:180px;">
           <div class="pf-types-row" style="margin-bottom:10px;">${renderPokemonTypes(p)}</div>
           <div style="font-size:13px;color:var(--pf-ink-2);display:grid;grid-template-columns:repeat(2,auto);gap:6px 18px;">
-            <div><span style="color:var(--pf-muted);">Chiá»u cao:</span> <strong class="pf-mono">${formatHeight(p.height)}</strong></div>
-            <div><span style="color:var(--pf-muted);">CÃ¢n náº·ng:</span> <strong class="pf-mono">${formatWeight(p.weight)}</strong></div>
-            <div><span style="color:var(--pf-muted);">Tá»•ng BST:</span> <strong class="pf-mono" style="color:var(--pf-red);">${fmtNum(p.total)}</strong></div>
+            <div><span style="color:var(--pf-muted);">Chiều cao:</span> <strong class="pf-mono">${formatHeight(p.height)}</strong></div>
+            <div><span style="color:var(--pf-muted);">Cân nặng:</span> <strong class="pf-mono">${formatWeight(p.weight)}</strong></div>
+            <div><span style="color:var(--pf-muted);">Tổng BST:</span> <strong class="pf-mono" style="color:var(--pf-red);">${fmtNum(p.total)}</strong></div>
             <div><span style="color:var(--pf-muted);">Slug:</span> <span class="pf-mono" style="font-size:12px;">${esc(p.slug)}</span></div>
           </div>
         </div>
       </div>
       ${galleryHtml}
       <h4 style="margin:0 0 12px;font-size:13px;text-transform:uppercase;letter-spacing:0.05em;color:var(--pf-muted);">Base Stats</h4>
-      ${barsHtml || '<p style="color:var(--pf-muted);">KhÃ´ng cÃ³ dá»¯ liá»‡u chá»‰ sá»‘.</p>'}
+      ${barsHtml || '<p style="color:var(--pf-muted);">Không có dữ liệu chỉ số.</p>'}
     `;
 
     const mainImg = document.getElementById("modalPokeMainImg");
@@ -778,7 +778,7 @@ async function openPokemonModal(id) {
       });
     });
   } catch (err) {
-    body.innerHTML = `<div class="pf-state">KhÃ´ng táº£i Ä‘Æ°á»£c chi tiáº¿t: ${esc(err.message)}</div>`;
+    body.innerHTML = `<div class="pf-state">Không tải được chi tiết: ${esc(err.message)}</div>`;
   }
 }
 
@@ -788,7 +788,7 @@ async function openPokemonModal(id) {
 
 async function loadMoves() {
   const tbody = document.getElementById("movesTableBody");
-  tbody.innerHTML = '<tr><td colspan="8" class="pf-state">Äang táº£i dá»¯ liá»‡u Moves...</td></tr>';
+  tbody.innerHTML = '<tr><td colspan="8" class="pf-state">Đang tải dữ liệu Moves...</td></tr>';
 
   const q = new URLSearchParams({ page: state.moves.page, per_page: state.moves.per_page, sort: "name", order: "asc" });
   if (state.moves.search) q.set("search", state.moves.search);
@@ -802,7 +802,7 @@ async function loadMoves() {
     items.forEach((m) => state.cache.moves.set(String(m.id), m));
 
     if (!items.length) {
-      tbody.innerHTML = '<tr><td colspan="8" class="pf-state">KhÃ´ng tÃ¬m tháº¥y chiÃªu thá»©c phÃ¹ há»£p.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="8" class="pf-state">Không tìm thấy chiêu thức phù hợp.</td></tr>';
       renderPagination("movesPagination", data.pagination, () => {});
       return;
     }
@@ -812,14 +812,14 @@ async function loadMoves() {
         <td class="pf-name-strong">${esc(m.name)}</td>
         <td>${typePill(m.type)}</td>
         <td>${categoryPill(m.category)}</td>
-        <td class="pf-mono">${m.power ?? "â€”"}</td>
-        <td class="pf-mono">${m.accuracy ?? "â€”"}</td>
-        <td class="pf-mono">${m.pp ?? "â€”"}</td>
-        <td class="pf-desc-cell">${esc(m.description || "â€”")}</td>
+        <td class="pf-mono">${m.power ?? "—"}</td>
+        <td class="pf-mono">${m.accuracy ?? "—"}</td>
+        <td class="pf-mono">${m.pp ?? "—"}</td>
+        <td class="pf-desc-cell">${esc(m.description || "—")}</td>
         <td>
           <div class="pf-row-actions">
-            <button type="button" class="pf-btn pf-btn-outline pf-btn-sm" data-edit-move="${m.id}">Sá»­a</button>
-            <button type="button" class="pf-btn pf-btn-danger-outline pf-btn-sm" data-del-move="${m.id}">XoÃ¡</button>
+            <button type="button" class="pf-btn pf-btn-outline pf-btn-sm" data-edit-move="${m.id}">Sửa</button>
+            <button type="button" class="pf-btn pf-btn-danger-outline pf-btn-sm" data-del-move="${m.id}">Xoá</button>
           </div>
         </td>
       </tr>
@@ -840,7 +840,7 @@ async function loadMoves() {
       loadMoves();
     });
   } catch (err) {
-    tbody.innerHTML = `<tr><td colspan="8" class="pf-state">Lá»—i táº£i dá»¯ liá»‡u: ${esc(err.message)}</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="8" class="pf-state">Lỗi tải dữ liệu: ${esc(err.message)}</td></tr>`;
   }
 }
 
@@ -851,21 +851,21 @@ function openMoveForm(m = null) {
     .join("");
 
   openCrudModal(
-    isEdit ? `Sá»­a Move: ${m.name}` : "ThÃªm Move má»›i",
+    isEdit ? `Sửa Move: ${m.name}` : "Thêm Move mới",
     `
       <div class="pf-form-grid">
         <div class="pf-field full">
-          <label>TÃªn chiÃªu thá»©c *</label>
+          <label>Tên chiêu thức *</label>
           <input class="pf-input" name="name" required value="${esc(m?.name ?? "")}">
         </div>
         <div class="pf-field">
-          <label>Há»‡ (Type)</label>
+          <label>Hệ (Type)</label>
           <select class="pf-select" name="type_name" style="width:100%;">
-            <option value="">-- Chá»n há»‡ --</option>${typeOptions}
+            <option value="">-- Chọn hệ --</option>${typeOptions}
           </select>
         </div>
         <div class="pf-field">
-          <label>NhÃ³m (Category)</label>
+          <label>Nhóm (Category)</label>
           <select class="pf-select" name="category" style="width:100%;">
             <option value="Physical" ${m?.category === "Physical" ? "selected" : ""}>Physical</option>
             <option value="Special" ${m?.category === "Special" ? "selected" : ""}>Special</option>
@@ -877,7 +877,7 @@ function openMoveForm(m = null) {
         <div class="pf-field"><label>PP</label><input class="pf-input" name="pp" type="number" value="${esc(m?.pp ?? "")}"></div>
         <div class="pf-field"><label>Priority</label><input class="pf-input" name="priority" type="number" value="${esc(m?.priority ?? 0)}"></div>
         <div class="pf-field full">
-          <label>MÃ´ táº£</label>
+          <label>Mô tả</label>
           <textarea class="pf-textarea" name="description">${esc(m?.description ?? "")}</textarea>
         </div>
       </div>
@@ -890,7 +890,7 @@ function openMoveForm(m = null) {
         body,
         withAuth: true
       });
-      showToast(isEdit ? "ÄÃ£ cáº­p nháº­t Move" : "ÄÃ£ thÃªm Move má»›i");
+      showToast(isEdit ? "Đã cập nhật Move" : "Đã thêm Move mới");
       closeCrudModal();
       loadMoves();
       loadDashboardStats();
@@ -904,7 +904,7 @@ function openMoveForm(m = null) {
 
 async function loadAbilities() {
   const tbody = document.getElementById("abilitiesTableBody");
-  tbody.innerHTML = '<tr><td colspan="5" class="pf-state">Äang táº£i dá»¯ liá»‡u Abilities...</td></tr>';
+  tbody.innerHTML = '<tr><td colspan="5" class="pf-state">Đang tải dữ liệu Abilities...</td></tr>';
 
   const q = new URLSearchParams({ page: state.abilities.page, per_page: state.abilities.per_page, sort: "name", order: "asc" });
   if (state.abilities.search) q.set("search", state.abilities.search);
@@ -916,7 +916,7 @@ async function loadAbilities() {
     items.forEach((a) => state.cache.abilities.set(String(a.id), a));
 
     if (!items.length) {
-      tbody.innerHTML = '<tr><td colspan="5" class="pf-state">KhÃ´ng tÃ¬m tháº¥y Ä‘áº·c tÃ­nh phÃ¹ há»£p.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="5" class="pf-state">Không tìm thấy đặc tính phù hợp.</td></tr>';
       renderPagination("abilitiesPagination", data.pagination, () => {});
       return;
     }
@@ -926,11 +926,11 @@ async function loadAbilities() {
         <td class="pf-name-strong">${esc(a.name)}</td>
         <td class="pf-mono" style="font-size:12px;color:var(--pf-muted);">${esc(a.slug)}</td>
         <td class="pf-mono">${fmtNum(a.pokemon_count ?? 0)}</td>
-        <td class="pf-desc-cell">${esc(a.description || "â€”")}</td>
+        <td class="pf-desc-cell">${esc(a.description || "—")}</td>
         <td>
           <div class="pf-row-actions">
-            <button type="button" class="pf-btn pf-btn-outline pf-btn-sm" data-edit-ability="${a.id}">Sá»­a</button>
-            <button type="button" class="pf-btn pf-btn-danger-outline pf-btn-sm" data-del-ability="${a.id}">XoÃ¡</button>
+            <button type="button" class="pf-btn pf-btn-outline pf-btn-sm" data-edit-ability="${a.id}">Sửa</button>
+            <button type="button" class="pf-btn pf-btn-danger-outline pf-btn-sm" data-del-ability="${a.id}">Xoá</button>
           </div>
         </td>
       </tr>
@@ -951,26 +951,26 @@ async function loadAbilities() {
       loadAbilities();
     });
   } catch (err) {
-    tbody.innerHTML = `<tr><td colspan="5" class="pf-state">Lá»—i táº£i dá»¯ liá»‡u: ${esc(err.message)}</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="5" class="pf-state">Lỗi tải dữ liệu: ${esc(err.message)}</td></tr>`;
   }
 }
 
 function openAbilityForm(a = null) {
   const isEdit = Boolean(a);
   openCrudModal(
-    isEdit ? `Sá»­a Ability: ${a.name}` : "ThÃªm Ability má»›i",
+    isEdit ? `Sửa Ability: ${a.name}` : "Thêm Ability mới",
     `
       <div class="pf-form-grid">
         <div class="pf-field">
-          <label>TÃªn Ability *</label>
+          <label>Tên Ability *</label>
           <input class="pf-input" name="name" required value="${esc(a?.name ?? "")}">
         </div>
         <div class="pf-field">
-          <label>Sá»‘ lÆ°á»£ng PokÃ©mon</label>
+          <label>Số lượng Pokémon</label>
           <input class="pf-input" name="pokemon_count" type="number" value="${esc(a?.pokemon_count ?? "")}">
         </div>
         <div class="pf-field full">
-          <label>MÃ´ táº£</label>
+          <label>Mô tả</label>
           <textarea class="pf-textarea" name="description">${esc(a?.description ?? "")}</textarea>
         </div>
       </div>
@@ -982,7 +982,7 @@ function openAbilityForm(a = null) {
         body: Object.fromEntries(fd.entries()),
         withAuth: true
       });
-      showToast(isEdit ? "ÄÃ£ cáº­p nháº­t Ability" : "ÄÃ£ thÃªm Ability má»›i");
+      showToast(isEdit ? "Đã cập nhật Ability" : "Đã thêm Ability mới");
       closeCrudModal();
       loadAbilities();
       loadDashboardStats();
@@ -996,7 +996,7 @@ function openAbilityForm(a = null) {
 
 async function loadItems() {
   const tbody = document.getElementById("itemsTableBody");
-  tbody.innerHTML = '<tr><td colspan="5" class="pf-state">Äang táº£i dá»¯ liá»‡u Items...</td></tr>';
+  tbody.innerHTML = '<tr><td colspan="5" class="pf-state">Đang tải dữ liệu Items...</td></tr>';
 
   const q = new URLSearchParams({ page: state.items.page, per_page: state.items.per_page, sort: "name", order: "asc" });
   if (state.items.search) q.set("search", state.items.search);
@@ -1008,7 +1008,7 @@ async function loadItems() {
     items.forEach((it) => state.cache.items.set(String(it.id), it));
 
     if (!items.length) {
-      tbody.innerHTML = '<tr><td colspan="5" class="pf-state">KhÃ´ng tÃ¬m tháº¥y váº­t pháº©m phÃ¹ há»£p.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="5" class="pf-state">Không tìm thấy vật phẩm phù hợp.</td></tr>';
       renderPagination("itemsPagination", data.pagination, () => {});
       return;
     }
@@ -1021,13 +1021,13 @@ async function loadItems() {
             <span class="pf-name-strong">${esc(it.name)}</span>
           </div>
         </td>
-        <td><span class="pf-badge pf-badge-gray">${esc(it.category || "â€”")}</span></td>
-        <td class="pf-mono">${it.vp ?? "â€”"}</td>
-        <td class="pf-desc-cell">${esc(it.description || "â€”")}</td>
+        <td><span class="pf-badge pf-badge-gray">${esc(it.category || "—")}</span></td>
+        <td class="pf-mono">${it.vp ?? "—"}</td>
+        <td class="pf-desc-cell">${esc(it.description || "—")}</td>
         <td>
           <div class="pf-row-actions">
-            <button type="button" class="pf-btn pf-btn-outline pf-btn-sm" data-edit-item="${it.id}">Sá»­a</button>
-            <button type="button" class="pf-btn pf-btn-danger-outline pf-btn-sm" data-del-item="${it.id}">XoÃ¡</button>
+            <button type="button" class="pf-btn pf-btn-outline pf-btn-sm" data-edit-item="${it.id}">Sửa</button>
+            <button type="button" class="pf-btn pf-btn-danger-outline pf-btn-sm" data-del-item="${it.id}">Xoá</button>
           </div>
         </td>
       </tr>
@@ -1048,22 +1048,22 @@ async function loadItems() {
       loadItems();
     });
   } catch (err) {
-    tbody.innerHTML = `<tr><td colspan="5" class="pf-state">Lá»—i táº£i dá»¯ liá»‡u: ${esc(err.message)}</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="5" class="pf-state">Lỗi tải dữ liệu: ${esc(err.message)}</td></tr>`;
   }
 }
 
 function openItemForm(it = null) {
   const isEdit = Boolean(it);
   openCrudModal(
-    isEdit ? `Sá»­a Item: ${it.name}` : "ThÃªm Item má»›i",
+    isEdit ? `Sửa Item: ${it.name}` : "Thêm Item mới",
     `
       <div class="pf-form-grid">
         <div class="pf-field full">
-          <label>TÃªn váº­t pháº©m *</label>
+          <label>Tên vật phẩm *</label>
           <input class="pf-input" name="name" required value="${esc(it?.name ?? "")}">
         </div>
         <div class="pf-field">
-          <label>NhÃ³m (Category)</label>
+          <label>Nhóm (Category)</label>
           <input class="pf-input" name="category" placeholder="Mega Stone, Held Item..." value="${esc(it?.category ?? "")}">
         </div>
         <div class="pf-field">
@@ -1075,7 +1075,7 @@ function openItemForm(it = null) {
           <input class="pf-input" name="image_url" placeholder="https://assets.pokechamp.gg/..." value="${esc(it?.image_url ?? "")}">
         </div>
         <div class="pf-field full">
-          <label>MÃ´ táº£</label>
+          <label>Mô tả</label>
           <textarea class="pf-textarea" name="description">${esc(it?.description ?? "")}</textarea>
         </div>
       </div>
@@ -1087,7 +1087,7 @@ function openItemForm(it = null) {
         body: Object.fromEntries(fd.entries()),
         withAuth: true
       });
-      showToast(isEdit ? "ÄÃ£ cáº­p nháº­t Item" : "ÄÃ£ thÃªm Item má»›i");
+      showToast(isEdit ? "Đã cập nhật Item" : "Đã thêm Item mới");
       closeCrudModal();
       loadItems();
       loadDashboardStats();
@@ -1119,9 +1119,9 @@ async function loadMeta() {
             </div>
           `;
         }).join("")
-      : '<div class="pf-state">ChÆ°a cÃ³ dá»¯ liá»‡u Types.</div>';
+      : '<div class="pf-state">Chưa có dữ liệu Types.</div>';
   } catch (err) {
-    typesGrid.innerHTML = `<div class="pf-state">Lá»—i: ${esc(err.message)}</div>`;
+    typesGrid.innerHTML = `<div class="pf-state">Lỗi: ${esc(err.message)}</div>`;
   }
 
   try {
@@ -1131,13 +1131,13 @@ async function loadMeta() {
       ? items.map((n) => `
           <tr>
             <td class="pf-name-strong">${esc(n.name)}</td>
-            <td>${n.increased_stat ? `<span class="pf-badge pf-badge-green">+ ${esc(n.increased_stat)}</span>` : '<span style="color:var(--pf-muted);">Trung tÃ­nh</span>'}</td>
-            <td>${n.decreased_stat ? `<span class="pf-badge pf-badge-red">âˆ’ ${esc(n.decreased_stat)}</span>` : '<span style="color:var(--pf-muted);">Trung tÃ­nh</span>'}</td>
+            <td>${n.increased_stat ? `<span class="pf-badge pf-badge-green">+ ${esc(n.increased_stat)}</span>` : '<span style="color:var(--pf-muted);">Trung tính</span>'}</td>
+            <td>${n.decreased_stat ? `<span class="pf-badge pf-badge-red">− ${esc(n.decreased_stat)}</span>` : '<span style="color:var(--pf-muted);">Trung tính</span>'}</td>
           </tr>
         `).join("")
-      : '<tr><td colspan="3" class="pf-state">ChÆ°a cÃ³ dá»¯ liá»‡u Natures.</td></tr>';
+      : '<tr><td colspan="3" class="pf-state">Chưa có dữ liệu Natures.</td></tr>';
   } catch (err) {
-    naturesBody.innerHTML = `<tr><td colspan="3" class="pf-state">Lá»—i: ${esc(err.message)}</td></tr>`;
+    naturesBody.innerHTML = `<tr><td colspan="3" class="pf-state">Lỗi: ${esc(err.message)}</td></tr>`;
   }
 }
 
@@ -1185,7 +1185,7 @@ async function openTeamModal(teamId) {
   const codeEl = document.getElementById("teamModalCode");
 
   modal.classList.add("open");
-  body.innerHTML = '<div class="pf-state">Äang táº£i thÃ´ng tin Ä‘á»™i hÃ¬nh...</div>';
+  body.innerHTML = '<div class="pf-state">Đang tải thông tin đội hình...</div>';
 
   try {
     const team = await apiGet(`/featured-teams/${teamId}`);
@@ -1202,11 +1202,11 @@ async function openTeamModal(teamId) {
               <div class="pf-types-row" style="margin:4px 0;">
                 ${m.types.map((tn) => renderSingleTypePill(tn)).join("")}
               </div>
-              <div style="font-size:12px;color:var(--pf-muted);">Item: <strong style="color:var(--pf-ink-2);">${esc(m.item || "â€”")}</strong></div>
+              <div style="font-size:12px;color:var(--pf-muted);">Item: <strong style="color:var(--pf-ink-2);">${esc(m.item || "—")}</strong></div>
             </div>
           </div>
         `).join("")}</div>`
-      : '<p style="color:var(--pf-muted);">ChÆ°a cÃ³ danh sÃ¡ch PokÃ©mon chi tiáº¿t.</p>';
+      : '<p style="color:var(--pf-muted);">Chưa có danh sách Pokémon chi tiết.</p>';
 
     const linksHtml = (team.author_links || []).length
       ? `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
@@ -1217,20 +1217,20 @@ async function openTeamModal(teamId) {
     body.innerHTML = `
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px;">
         <span class="pf-badge pf-badge-red">${esc(team.source || "PokeChamp")}</span>
-        <span style="font-size:12px;color:var(--pf-muted);">Cáº­p nháº­t: ${formatDateTime(team.updated_at)}</span>
+        <span style="font-size:12px;color:var(--pf-muted);">Cập nhật: ${formatDateTime(team.updated_at)}</span>
       </div>
       ${slotsHtml}
       ${team.raw_text ? `<div style="font-size:12.5px;color:var(--pf-muted);background:var(--pf-bg);border:1px solid var(--pf-border);border-radius:8px;padding:10px 12px;">${esc(team.raw_text)}</div>` : ""}
       ${linksHtml}
     `;
   } catch (err) {
-    body.innerHTML = `<div class="pf-state">KhÃ´ng táº£i Ä‘Æ°á»£c Ä‘á»™i hÃ¬nh: ${esc(err.message)}</div>`;
+    body.innerHTML = `<div class="pf-state">Không tải được đội hình: ${esc(err.message)}</div>`;
   }
 }
 
 async function loadFeaturedTeams() {
   const grid = document.getElementById("featuredTeamsGrid");
-  grid.innerHTML = '<div class="pf-state">Äang táº£i Featured Teams...</div>';
+  grid.innerHTML = '<div class="pf-state">Đang tải Featured Teams...</div>';
 
   const q = new URLSearchParams({ page: state.teams.page, per_page: state.teams.per_page, sort: "title", order: "asc" });
   if (state.teams.search) q.set("search", state.teams.search);
@@ -1242,7 +1242,7 @@ async function loadFeaturedTeams() {
     items.forEach((t) => state.cache.teams.set(String(t.id), t));
 
     if (!items.length) {
-      grid.innerHTML = '<div class="pf-state">KhÃ´ng tÃ¬m tháº¥y Ä‘á»™i hÃ¬nh phÃ¹ há»£p.</div>';
+      grid.innerHTML = '<div class="pf-state">Không tìm thấy đội hình phù hợp.</div>';
       renderPagination("teamsPagination", data.pagination, () => {});
       return;
     }
@@ -1265,10 +1265,10 @@ async function loadFeaturedTeams() {
           <h4 style="margin:0;font-size:15px;font-weight:700;color:var(--pf-ink);">${esc(team.title)}</h4>
           ${previewChips ? `<div class="pf-team-members">${previewChips}</div>` : ""}
           <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:6px;border-top:1px solid var(--pf-border);">
-            <span style="font-size:11.5px;color:var(--pf-muted);">Nháº¥n Ä‘á»ƒ xem Ä‘á»™i hÃ¬nh</span>
+            <span style="font-size:11.5px;color:var(--pf-muted);">Nhấn để xem đội hình</span>
             <div class="pf-row-actions no-row-click">
-              <button type="button" class="pf-btn pf-btn-outline pf-btn-sm" data-edit-team="${team.id}">Sá»­a</button>
-              <button type="button" class="pf-btn pf-btn-danger-outline pf-btn-sm" data-del-team="${team.id}">XoÃ¡</button>
+              <button type="button" class="pf-btn pf-btn-outline pf-btn-sm" data-edit-team="${team.id}">Sửa</button>
+              <button type="button" class="pf-btn pf-btn-danger-outline pf-btn-sm" data-del-team="${team.id}">Xoá</button>
             </div>
           </div>
         </div>
@@ -1296,18 +1296,18 @@ async function loadFeaturedTeams() {
       loadFeaturedTeams();
     });
   } catch (err) {
-    grid.innerHTML = `<div class="pf-state">Lá»—i táº£i dá»¯ liá»‡u: ${esc(err.message)}</div>`;
+    grid.innerHTML = `<div class="pf-state">Lỗi tải dữ liệu: ${esc(err.message)}</div>`;
   }
 }
 
 function openTeamForm(team = null) {
   const isEdit = Boolean(team);
   openCrudModal(
-    isEdit ? `Sá»­a Ä‘á»™i hÃ¬nh: ${team.rental_code}` : "ThÃªm Featured Team má»›i",
+    isEdit ? `Sửa đội hình: ${team.rental_code}` : "Thêm Featured Team mới",
     `
       <div class="pf-form-grid">
         <div class="pf-field full">
-          <label>TiÃªu Ä‘á» *</label>
+          <label>Tiêu đề *</label>
           <input class="pf-input" name="title" required value="${esc(team?.title ?? "")}">
         </div>
         <div class="pf-field">
@@ -1315,15 +1315,15 @@ function openTeamForm(team = null) {
           <input class="pf-input pf-mono" name="rental_code" required value="${esc(team?.rental_code ?? "")}">
         </div>
         <div class="pf-field">
-          <label>Nguá»“n</label>
+          <label>Nguồn</label>
           <input class="pf-input" name="source" value="${esc(team?.source ?? "PokeChamp")}">
         </div>
         <div class="pf-field full">
-          <label>Image Alts (ngÄƒn cÃ¡ch báº±ng dáº¥u pháº©y)</label>
+          <label>Image Alts (ngăn cách bằng dấu phẩy)</label>
           <textarea class="pf-textarea" name="image_alts">${esc((team?.image_alts || []).join(", "))}</textarea>
         </div>
         <div class="pf-field full">
-          <label>Ghi chÃº / Raw text</label>
+          <label>Ghi chú / Raw text</label>
           <textarea class="pf-textarea" name="raw_text">${esc(team?.raw_text ?? "")}</textarea>
         </div>
       </div>
@@ -1335,7 +1335,7 @@ function openTeamForm(team = null) {
         body: Object.fromEntries(fd.entries()),
         withAuth: true
       });
-      showToast(isEdit ? "ÄÃ£ cáº­p nháº­t Ä‘á»™i hÃ¬nh" : "ÄÃ£ thÃªm Ä‘á»™i hÃ¬nh má»›i");
+      showToast(isEdit ? "Đã cập nhật đội hình" : "Đã thêm đội hình mới");
       closeCrudModal();
       loadFeaturedTeams();
       loadDashboardStats();
@@ -1349,7 +1349,7 @@ function openTeamForm(team = null) {
 
 async function loadUsers() {
   const tbody = document.getElementById("usersTableBody");
-  tbody.innerHTML = '<tr><td colspan="5" class="pf-state">Äang táº£i danh sÃ¡ch tÃ i khoáº£n...</td></tr>';
+  tbody.innerHTML = '<tr><td colspan="5" class="pf-state">Đang tải danh sách tài khoản...</td></tr>';
 
   const q = new URLSearchParams({ page: state.users.page, per_page: state.users.per_page });
   if (state.users.search) q.set("search", state.users.search);
@@ -1363,7 +1363,7 @@ async function loadUsers() {
     items.forEach((u) => state.cache.users.set(String(u.id), u));
 
     if (!items.length) {
-      tbody.innerHTML = '<tr><td colspan="5" class="pf-state">KhÃ´ng tÃ¬m tháº¥y tÃ i khoáº£n phÃ¹ há»£p.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="5" class="pf-state">Không tìm thấy tài khoản phù hợp.</td></tr>';
       renderPagination("usersPagination", data.pagination, () => {});
       return;
     }
@@ -1373,16 +1373,16 @@ async function loadUsers() {
       return `
         <tr>
           <td>
-            <div style="font-weight:600;color:var(--pf-ink);">${esc(u.email)} ${isSelf ? '<span class="pf-badge pf-badge-blue">Báº¡n</span>' : ""}</div>
-            <div style="font-size:11.5px;color:var(--pf-muted);">${esc(u.display_name || "ChÆ°a Ä‘áº·t tÃªn")}</div>
+            <div style="font-weight:600;color:var(--pf-ink);">${esc(u.email)} ${isSelf ? '<span class="pf-badge pf-badge-blue">Bạn</span>' : ""}</div>
+            <div style="font-size:11.5px;color:var(--pf-muted);">${esc(u.display_name || "Chưa đặt tên")}</div>
           </td>
           <td><span class="pf-badge ${u.role === "admin" ? "pf-badge-red" : "pf-badge-gray"}">${esc(u.role)}</span></td>
-          <td><span class="pf-badge ${u.is_active ? "pf-badge-green" : "pf-badge-amber"}">${u.is_active ? "Hoáº¡t Ä‘á»™ng" : "ÄÃ£ khoÃ¡"}</span></td>
+          <td><span class="pf-badge ${u.is_active ? "pf-badge-green" : "pf-badge-amber"}">${u.is_active ? "Hoạt động" : "Đã khoá"}</span></td>
           <td style="font-size:12px;color:var(--pf-muted);">${formatDateTime(u.created_at)}</td>
           <td>
             <div class="pf-row-actions">
-              <button type="button" class="pf-btn pf-btn-outline pf-btn-sm" data-edit-user="${u.id}">PhÃ¢n quyá»n / Sá»­a</button>
-              <button type="button" class="pf-btn pf-btn-danger-outline pf-btn-sm" data-del-user="${u.id}" ${isSelf ? "disabled" : ""}>XoÃ¡</button>
+              <button type="button" class="pf-btn pf-btn-outline pf-btn-sm" data-edit-user="${u.id}">Phân quyền / Sửa</button>
+              <button type="button" class="pf-btn pf-btn-danger-outline pf-btn-sm" data-del-user="${u.id}" ${isSelf ? "disabled" : ""}>Xoá</button>
             </div>
           </td>
         </tr>
@@ -1393,7 +1393,7 @@ async function loadUsers() {
       btn.addEventListener("click", () => openUserForm(state.cache.users.get(btn.dataset.editUser)));
     });
     tbody.querySelectorAll("[data-del-user]").forEach((btn) => {
-      btn.addEventListener("click", () => deleteEntity("users", btn.dataset.delUser, "tÃ i khoáº£n", () => {
+      btn.addEventListener("click", () => deleteEntity("users", btn.dataset.delUser, "tài khoản", () => {
         loadUsers();
         loadDashboardStats();
         loadAuditLogs();
@@ -1405,14 +1405,14 @@ async function loadUsers() {
       loadUsers();
     });
   } catch (err) {
-    tbody.innerHTML = `<tr><td colspan="5" class="pf-state">Lá»—i táº£i users: ${esc(err.message)}</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="5" class="pf-state">Lỗi tải users: ${esc(err.message)}</td></tr>`;
   }
 }
 
 function openUserForm(u) {
   if (!u) return;
   openCrudModal(
-    `PhÃ¢n quyá»n & Sá»­a: ${u.email}`,
+    `Phân quyền & Sửa: ${u.email}`,
     `
       <div class="pf-form-grid">
         <div class="pf-field full">
@@ -1420,21 +1420,21 @@ function openUserForm(u) {
           <input class="pf-input" disabled value="${esc(u.email)}">
         </div>
         <div class="pf-field full">
-          <label>TÃªn hiá»ƒn thá»‹</label>
+          <label>Tên hiển thị</label>
           <input class="pf-input" name="display_name" value="${esc(u.display_name ?? "")}">
         </div>
         <div class="pf-field">
-          <label>Quyá»n (Role)</label>
+          <label>Quyền (Role)</label>
           <select class="pf-select" name="role" style="width:100%;">
             <option value="user" ${u.role === "user" ? "selected" : ""}>user</option>
             <option value="admin" ${u.role === "admin" ? "selected" : ""}>admin</option>
           </select>
         </div>
         <div class="pf-field">
-          <label>Tráº¡ng thÃ¡i</label>
+          <label>Trạng thái</label>
           <select class="pf-select" name="is_active" style="width:100%;">
-            <option value="true" ${u.is_active ? "selected" : ""}>Hoáº¡t Ä‘á»™ng</option>
-            <option value="false" ${!u.is_active ? "selected" : ""}>KhoÃ¡ tÃ i khoáº£n</option>
+            <option value="true" ${u.is_active ? "selected" : ""}>Hoạt động</option>
+            <option value="false" ${!u.is_active ? "selected" : ""}>Khoá tài khoản</option>
           </select>
         </div>
       </div>
@@ -1450,7 +1450,7 @@ function openUserForm(u) {
         },
         withAuth: true
       });
-      showToast(`ÄÃ£ cáº­p nháº­t quyá»n cho ${u.email}`);
+      showToast(`Đã cập nhật quyền cho ${u.email}`);
       closeCrudModal();
       loadUsers();
       loadDashboardStats();
@@ -1465,31 +1465,31 @@ async function loadAuditLogs() {
     const data = await apiGet("/admin/audit-logs?per_page=10", true);
     const items = data.items || [];
     if (!items.length) {
-      tbody.innerHTML = '<tr><td colspan="5" class="pf-state">ChÆ°a cÃ³ nháº­t kÃ½ thao tÃ¡c nÃ o.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="5" class="pf-state">Chưa có nhật ký thao tác nào.</td></tr>';
       return;
     }
     tbody.innerHTML = items.map((l) => `
       <tr>
         <td style="font-size:12px;white-space:nowrap;">${formatDateTime(l.created_at)}</td>
         <td><span class="pf-badge pf-badge-gray">${esc(l.action)}</span></td>
-        <td class="pf-mono" style="font-size:12px;">${esc(l.entity_type || "â€”")}${l.entity_id ? ` #${l.entity_id}` : ""}</td>
-        <td class="pf-desc-cell">${esc(l.description || "â€”")}</td>
+        <td class="pf-mono" style="font-size:12px;">${esc(l.entity_type || "—")}${l.entity_id ? ` #${l.entity_id}` : ""}</td>
+        <td class="pf-desc-cell">${esc(l.description || "—")}</td>
         <td style="font-size:12px;color:var(--pf-muted);">${esc(l.user_email || "system")}</td>
       </tr>
     `).join("");
   } catch (err) {
-    tbody.innerHTML = `<tr><td colspan="5" class="pf-state">Lá»—i táº£i nháº­t kÃ½: ${esc(err.message)}</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="5" class="pf-state">Lỗi tải nhật ký: ${esc(err.message)}</td></tr>`;
   }
 }
 
 async function deleteEntity(resource, id, label, onSuccess) {
-  if (!window.confirm(`Báº¡n cháº¯c cháº¯n muá»‘n xoÃ¡ ${label} nÃ y?`)) return;
+  if (!window.confirm(`Bạn chắc chắn muốn xoá ${label} này?`)) return;
   try {
     await apiRequest(`/admin/${resource}/${id}`, { method: "DELETE", withAuth: true });
-    showToast(`ÄÃ£ xoÃ¡ ${label}`);
+    showToast(`Đã xoá ${label}`);
     onSuccess?.();
   } catch (err) {
-    showToast(err.message || `KhÃ´ng thá»ƒ xoÃ¡ ${label}`, true);
+    showToast(err.message || `Không thể xoá ${label}`, true);
   }
 }
 
@@ -1526,7 +1526,7 @@ function bindControls() {
     try {
       await state.crudSubmitHandler(e.currentTarget);
     } catch (err) {
-      showToast(err.message || "CÃ³ lá»—i xáº£y ra", true);
+      showToast(err.message || "Có lỗi xảy ra", true);
     } finally {
       saveBtn.disabled = false;
     }
@@ -1671,4 +1671,3 @@ observeAuth(async (firebaseUser) => {
     await logout();
   }
 });
-
