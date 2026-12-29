@@ -470,8 +470,13 @@ async function loadDashboardStats() {
 
 async function loadTypesCache() {
   try {
-    const data = await apiGet("/types?per_page=100");
-    const all = data.items || [];
+    const all = [];
+    for (let page = 1; page <= 5; page++) {
+      const data = await apiGet(`/types?page=${page}&per_page=100`);
+      const items = data.items || [];
+      all.push(...items);
+      if (!data.pagination?.has_next || !items.length) break;
+    }
     const singles = all.filter((t) => CORE_TYPES.has(getTypeKey(t.name)));
     state.types = singles.length ? singles : all;
 
@@ -1113,8 +1118,7 @@ async function loadMeta() {
             <div class="pf-type-swatch" style="border-left:4px solid ${esc(color)};">
               ${icon ? `<img src="${esc(icon)}" alt="${esc(t.name)}" style="width:24px;height:24px;object-fit:contain;flex-shrink:0;" onerror="this.style.display='none'">` : `<span class="pf-swatch-dot" style="background:${esc(color)};"></span>`}
               <div style="min-width:0;">
-                <div style="margin-bottom:3px;">${renderSingleTypePill(t.name, color, null)}</div>
-                <div class="pf-mono" style="font-size:11px;color:var(--pf-muted);">${esc(color)}</div>
+                <div>${renderSingleTypePill(t.name, color, null)}</div>
               </div>
             </div>
           `;
