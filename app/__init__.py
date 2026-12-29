@@ -45,4 +45,13 @@ def create_app(config_class=Config):
             "message": "Internal server error"
         }), 500
 
+
+    @flask_app.get("/")
+    def index():
+        return jsonify({
+            "status": "success",
+            "message": "PokeForge API is running",
+            "version": "1.0.0"
+        })
+
     return flask_app
