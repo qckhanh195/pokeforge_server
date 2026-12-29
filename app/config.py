@@ -33,10 +33,10 @@ def _build_postgres_uri() -> str:
 
 class Config:
     # Flask
-    SECRET_KEY = os.getenv(
-        "SECRET_KEY",
-        "dev-secret-key-change-this"
-    )
+    SECRET_KEY = os.getenv("SECRET_KEY")
+
+    if not SECRET_KEY:
+        raise RuntimeError("SECRET_KEY is required.")
 
     DEBUG = os.getenv("FLASK_DEBUG", "False").lower() == "true"
 
@@ -46,26 +46,23 @@ class Config:
 
     SQLALCHEMY_DATABASE_URI = _build_postgres_uri()
     SQLALCHEMY_TRACK_MODIFICATIONS = False
+
     SQLALCHEMY_ENGINE_OPTIONS = {
         "pool_pre_ping": True,
         "pool_recycle": 300,
     }
 
     # Upload
-    MAX_CONTENT_LENGTH = 10 * 1024 * 1024  # 10 MB
+    MAX_CONTENT_LENGTH = 10 * 1024 * 1024
     UPLOAD_FOLDER = BASE_DIR / "static" / "uploads"
 
     # Firebase
-    FIREBASE_CREDENTIALS = os.getenv(
-        "FIREBASE_CREDENTIALS",
-        ""
-    )
+    FIREBASE_CREDENTIALS = os.getenv("FIREBASE_CREDENTIALS", "")
     FIREBASE_CREDENTIALS_JSON = os.getenv(
-        "FIREBASE_CREDENTIALS_JSON",
-        ""
+        "FIREBASE_CREDENTIALS_JSON", ""
     )
 
-    # CORS (comma-separated list of allowed origins)
+    # CORS
     _DEFAULT_CORS_ORIGINS = ",".join([
         "https://qckhanh195.github.io",
         "http://127.0.0.1:5000",
@@ -73,14 +70,20 @@ class Config:
         "http://127.0.0.1:5500",
         "http://localhost:5500",
     ])
+
     CORS_ORIGINS = [
         origin.strip().rstrip("/")
-        for origin in os.getenv("CORS_ORIGINS", _DEFAULT_CORS_ORIGINS).split(",")
+        for origin in os.getenv(
+            "CORS_ORIGINS",
+            _DEFAULT_CORS_ORIGINS
+        ).split(",")
         if origin.strip()
     ]
 
     # Session security
     SESSION_COOKIE_HTTPONLY = True
     SESSION_COOKIE_SAMESITE = "Lax"
-    SESSION_COOKIE_SECURE = False
+    SESSION_COOKIE_SECURE = (
+        os.getenv("SESSION_COOKIE_SECURE", "False").lower() == "true"
+    )
     PERMANENT_SESSION_LIFETIME = 60 * 60 * 8
