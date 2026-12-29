@@ -1150,15 +1150,16 @@ body {
 /* Types & Natures */
 .pf-type-swatch-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
   gap: 10px;
 }
 
 .pf-type-swatch {
   border: 1px solid var(--pf-border);
   border-radius: var(--pf-radius-sm);
-  padding: 10px 12px;
+  padding: 10px;
   display: flex;
+  justify-content: flex-start;
   align-items: center;
   gap: 9px;
   background: var(--pf-surface);

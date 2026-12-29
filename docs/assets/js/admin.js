@@ -1116,7 +1116,6 @@ async function loadMeta() {
           const icon = getTypeIconUrl(t.name);
           return `
             <div class="pf-type-swatch" style="border-left:4px solid ${esc(color)};">
-              ${icon ? `<img src="${esc(icon)}" alt="${esc(t.name)}" style="width:24px;height:24px;object-fit:contain;flex-shrink:0;" onerror="this.style.display='none'">` : `<span class="pf-swatch-dot" style="background:${esc(color)};"></span>`}
               <div style="min-width:0;">
                 <div>${renderSingleTypePill(t.name, color, null)}</div>
               </div>
