@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PokeForge | Admin Dashboard</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/images/pokeball-logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/admin.css">
+  
+</head>
+<body>
+  <div class="pf-shell">
+    <aside class="pf-sidebar" id="pfSidebar" aria-label="Điều hướng quản trị">
+      <a href="./dashboard.html" class="pf-sidebar-brand">
+        <img src="./assets/images/pokeball-logo.svg" alt="PokeForge Pokéball Logo" class="pf-logo-img">
+        <div class="pf-brand-text">
+          <span class="pf-brand-name">POKE<span>FORGE</span></span>
+          <span class="pf-brand-sub">Admin Console</span>
+        </div>
+      </a>
+
+      <nav class="pf-nav">
+        <div class="pf-nav-group">Tổng quan</div>
+        <button type="button" class="pf-nav-item active" data-section="dashboard">
+          <svg class="pf-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+          <span>Dashboard</span>
+        </button>
+
+        <div class="pf-nav-group">Dữ liệu Pokédex</div>
+        <button type="button" class="pf-nav-item" data-section="pokemon">
+          <svg class="pf-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><circle cx="12" cy="12" r="3" fill="#fff"/></svg>
+          <span>Pokémon</span>
+          <span class="pf-nav-count" id="navCountPokemon">-</span>
+        </button>
+        <button type="button" class="pf-nav-item" data-section="moves">
+          <svg class="pf-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          <span>Moves</span>
+          <span class="pf-nav-count" id="navCountMoves">-</span>
+        </button>
+        <button type="button" class="pf-nav-item" data-section="abilities">
+          <svg class="pf-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <span>Abilities</span>
+          <span class="pf-nav-count" id="navCountAbilities">-</span>
+        </button>
+        <button type="button" class="pf-nav-item" data-section="items">
+          <svg class="pf-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span>Items</span>
+          <span class="pf-nav-count" id="navCountItems">-</span>
+        </button>
+        <button type="button" class="pf-nav-item" data-section="meta">
+          <svg class="pf-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+          <span>Types &amp; Natures</span>
+        </button>
+
+        <div class="pf-nav-group">Cộng đồng &amp; Hệ thống</div>
+        <button type="button" class="pf-nav-item" data-section="featured-teams">
+          <svg class="pf-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>Featured Teams</span>
+          <span class="pf-nav-count" id="navCountFeatured">-</span>
+        </button>
+        <button type="button" class="pf-nav-item" data-section="system">
+          <svg class="pf-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+          <span>Users &amp; System</span>
+        </button>
+      </nav>
+
+      <div class="pf-sidebar-footer">
+        <div class="pf-db-pill" id="liveClockPill" style="justify-content:center;flex-direction:column;align-items:flex-start;gap:1px;">
+          <strong class="pf-mono" id="liveClockTime" style="font-size:13.5px;color:var(--pf-ink);line-height:1.2;">--:--:--</strong>
+          <span id="liveClockDate" style="font-size:11.5px;color:var(--pf-muted);">--/--/----</span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="pf-backdrop" id="pfBackdrop"></div>
+
+    <div class="pf-main">
+      <header class="pf-topbar">
+        <div class="pf-topbar-left">
+          <button type="button" class="pf-mobile-toggle" id="mobileMenuBtn" aria-label="Mở menu">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <h1 class="pf-page-title" id="topbarTitle">Dashboard</h1>
+        </div>
+
+        <div class="pf-topbar-right">
+          <div class="pf-admin-chip">
+            <span class="pf-admin-avatar" id="adminAvatar">A</span>
+            <span class="pf-admin-email" id="adminEmail">Đang xác thực...</span>
+          </div>
+          <button type="button" id="logoutButton" class="pf-btn pf-btn-danger-outline pf-btn-sm">
+            Đăng xuất
+          </button>
+        </div>
+      </header>
+
+      <main class="pf-content">
+        
+  <!-- DASHBOARD -->
+  <section class="pf-section active" id="section-dashboard">
+    <div class="pf-hero">
+      <div class="pf-hero-content">
+        <span class="pf-hero-kicker">PokeForge Server</span>
+        <h2>Chào mừng trở lại trang quản trị</h2>
+        <p>Thống kê dữ liệu thời gian thực từ SQLite và các API nội bộ của PokeForge.</p>
+      </div>
+      <div class="pf-hero-actions">
+        <button type="button" class="pf-btn pf-btn-white pf-btn-sm" id="btnRefreshDashboard">
+          Làm mới số liệu
+        </button>
+        <button type="button" class="pf-btn pf-btn-sm" style="background:rgba(255,255,255,0.16);color:#fff;border-color:rgba(255,255,255,0.35);" data-jump="pokemon">
+          Mở Pokédex
+        </button>
+      </div>
+    </div>
+
+    <div class="pf-stats-grid">
+      <div class="pf-stat-card">
+        <div class="pf-stat-label">
+          <span>Pokémon</span>
+          <span class="pf-badge pf-badge-red">Dataset</span>
+        </div>
+        <div class="pf-stat-value" id="statPokemon">—</div>
+        <div class="pf-stat-meta" id="statTypesMeta">Hệ nguyên tố: —</div>
+      </div>
+
+      <div class="pf-stat-card dark-top">
+        <div class="pf-stat-label">
+          <span>Moves</span>
+          <span class="pf-badge pf-badge-gray">Battle</span>
+        </div>
+        <div class="pf-stat-value" id="statMoves">—</div>
+        <div class="pf-stat-meta">Chiêu thức đã nạp</div>
+      </div>
+
+      <div class="pf-stat-card">
+        <div class="pf-stat-label">
+          <span>Abilities</span>
+          <span class="pf-badge pf-badge-gray">Trait</span>
+        </div>
+        <div class="pf-stat-value" id="statAbilities">—</div>
+        <div class="pf-stat-meta" id="statNaturesMeta">Tính cách (Natures): —</div>
+      </div>
+
+      <div class="pf-stat-card dark-top">
+        <div class="pf-stat-label">
+          <span>Items</span>
+          <span class="pf-badge pf-badge-gray">Gear</span>
+        </div>
+        <div class="pf-stat-value" id="statItems">—</div>
+        <div class="pf-stat-meta">Vật phẩm khả dụng</div>
+      </div>
+    </div>
+
+    <div class="pf-grid-2" style="margin-bottom:18px;">
+      <div class="pf-card">
+        <div class="pf-card-header">
+          <div>
+            <h3 class="pf-card-title">Người dùng &amp; Đội hình</h3>
+            <p class="pf-card-sub">Tổng hợp tài khoản và dữ liệu cộng đồng</p>
+          </div>
+          <button type="button" class="pf-btn pf-btn-outline pf-btn-sm" data-jump="system">Quản lý Users</button>
+        </div>
+        <div class="pf-card-body">
+          <div class="pf-mini-list">
+            <div class="pf-mini-row">
+              <span>Tổng số tài khoản</span>
+              <strong class="pf-mono" id="statUsersTotal">—</strong>
+            </div>
+            <div class="pf-mini-row">
+              <span>Quản trị viên (Admin)</span>
+              <strong class="pf-mono" id="statUsersAdmins">—</strong>
+            </div>
+            <div class="pf-mini-row">
+              <span>Người dùng thường</span>
+              <strong class="pf-mono" id="statUsersRegular">—</strong>
+            </div>
+            <div class="pf-mini-row">
+              <span>Đang hoạt động / Bị khoá</span>
+              <strong class="pf-mono" id="statUsersActiveInactive">—</strong>
+            </div>
+            <div class="pf-mini-row">
+              <span>Đội hình người dùng</span>
+              <strong class="pf-mono" id="statTeamsTotal">—</strong>
+            </div>
+            <div class="pf-mini-row">
+              <span>Featured Teams</span>
+              <strong class="pf-mono" id="statTeamsFeatured">—</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pf-card">
+        <div class="pf-card-header">
+          <div>
+            <h3 class="pf-card-title">Tình trạng hệ thống</h3>
+            <p class="pf-card-sub">Import jobs, audit logs và kết nối cơ sở dữ liệu</p>
+          </div>
+          <button type="button" class="pf-btn pf-btn-outline pf-btn-sm" data-jump="system">Chi tiết</button>
+        </div>
+        <div class="pf-card-body">
+          <div class="pf-mini-list">
+            <div class="pf-mini-row">
+              <span>Trạng thái SQLite</span>
+              <span class="pf-badge pf-badge-gray" id="statDbBadge">Đang kiểm tra</span>
+            </div>
+            <div class="pf-mini-row">
+              <span>Import Jobs</span>
+              <strong class="pf-mono" id="statImportJobs">—</strong>
+            </div>
+            <div class="pf-mini-row">
+              <span>Audit Logs</span>
+              <strong class="pf-mono" id="statAuditLogs">—</strong>
+            </div>
+            <div class="pf-mini-row">
+              <span>Số lượng Types</span>
+              <strong class="pf-mono" id="statTypesCount">—</strong>
+            </div>
+            <div class="pf-mini-row">
+              <span>Số lượng Natures</span>
+              <strong class="pf-mono" id="statNaturesCount">—</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pf-card">
+      <div class="pf-card-header">
+        <div>
+          <h3 class="pf-card-title">Xem nhanh Pokédex</h3>
+          <p class="pf-card-sub">Nhấn vào một Pokémon để xem chỉ số cơ bản (Base Stats)</p>
+        </div>
+        <button type="button" class="pf-btn pf-btn-outline pf-btn-sm" data-jump="pokemon">Xem tất cả</button>
+      </div>
+      <div class="pf-card-body">
+        <div class="pf-poke-grid" id="dashboardPokePreview">
+          <div class="pf-state">Đang tải danh sách Pokémon...</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- POKEMON -->
+  <section class="pf-section" id="section-pokemon">
+    <div class="pf-card">
+      <div class="pf-toolbar">
+        <div class="pf-search-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" class="pf-input" id="pokeSearch" placeholder="Tìm tên Pokémon hoặc mã số...">
+        </div>
+        <select class="pf-select" id="pokeTypeFilter">
+          <option value="">Tất cả hệ (Type)</option>
+        </select>
+        <select class="pf-select" id="pokeRarityFilter">
+          <option value="">Tất cả phân loại</option>
+          <option value="legendary">Legendary</option>
+          <option value="mythical">Mythical</option>
+        </select>
+        <select class="pf-select" id="pokeSort">
+          <option value="national_id:asc">Số Pokédex ↑</option>
+          <option value="national_id:desc">Số Pokédex ↓</option>
+          <option value="name:asc">Tên A → Z</option>
+          <option value="name:desc">Tên Z → A</option>
+        </select>
+        <button type="button" class="pf-btn pf-btn-primary" id="btnAddPokemon" style="margin-left:auto;">+ Thêm Pokémon</button>
+      </div>
+
+      <div class="pf-table-wrap">
+        <table class="pf-table">
+          <thead>
+            <tr>
+              <th>#ID</th>
+              <th>Pokémon</th>
+              <th>Hệ (Types)</th>
+              <th>Tổng chỉ số</th>
+              <th>Cân nặng / Chiều cao</th>
+              <th>Phân loại</th>
+              <th>Thao tác</th>
+            </tr>
+          </thead>
+          <tbody id="pokemonTableBody">
+            <tr><td colspan="7" class="pf-state">Đang tải dữ liệu Pokémon...</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pf-pagination" id="pokemonPagination"></div>
+    </div>
+  </section>
+
+  <!-- MOVES -->
+  <section class="pf-section" id="section-moves">
+    <div class="pf-card">
+      <div class="pf-toolbar">
+        <div class="pf-search-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" class="pf-input" id="moveSearch" placeholder="Tìm tên chiêu thức...">
+        </div>
+        <select class="pf-select" id="moveTypeFilter">
+          <option value="">Tất cả hệ (Type)</option>
+        </select>
+        <select class="pf-select" id="moveCategoryFilter">
+          <option value="">Tất cả nhóm (Category)</option>
+          <option value="Physical">Physical</option>
+          <option value="Special">Special</option>
+          <option value="Status">Status</option>
+        </select>
+        <button type="button" class="pf-btn pf-btn-primary" id="btnAddMove" style="margin-left:auto;">+ Thêm Move</button>
+      </div>
+
+      <div class="pf-table-wrap">
+        <table class="pf-table">
+          <thead>
+            <tr>
+              <th>Chiêu thức</th>
+              <th>Hệ</th>
+              <th>Nhóm</th>
+              <th>Power</th>
+              <th>Acc</th>
+              <th>PP</th>
+              <th>Mô tả</th>
+              <th>Thao tác</th>
+            </tr>
+          </thead>
+          <tbody id="movesTableBody">
+            <tr><td colspan="8" class="pf-state">Đang tải dữ liệu Moves...</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pf-pagination" id="movesPagination"></div>
+    </div>
+  </section>
+
+  <!-- ABILITIES -->
+  <section class="pf-section" id="section-abilities">
+    <div class="pf-card">
+      <div class="pf-toolbar">
+        <div class="pf-search-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" class="pf-input" id="abilitySearch" placeholder="Tìm tên đặc tính...">
+        </div>
+        <button type="button" class="pf-btn pf-btn-primary" id="btnAddAbility" style="margin-left:auto;">+ Thêm Ability</button>
+      </div>
+
+      <div class="pf-table-wrap">
+        <table class="pf-table">
+          <thead>
+            <tr>
+              <th>Tên Ability</th>
+              <th>Slug</th>
+              <th>Số Pokémon</th>
+              <th>Mô tả</th>
+              <th>Thao tác</th>
+            </tr>
+          </thead>
+          <tbody id="abilitiesTableBody">
+            <tr><td colspan="5" class="pf-state">Đang tải dữ liệu Abilities...</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pf-pagination" id="abilitiesPagination"></div>
+    </div>
+  </section>
+
+  <!-- ITEMS -->
+  <section class="pf-section" id="section-items">
+    <div class="pf-card">
+      <div class="pf-toolbar">
+        <div class="pf-search-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" class="pf-input" id="itemSearch" placeholder="Tìm tên vật phẩm...">
+        </div>
+        <button type="button" class="pf-btn pf-btn-primary" id="btnAddItem" style="margin-left:auto;">+ Thêm Item</button>
+      </div>
+
+      <div class="pf-table-wrap">
+        <table class="pf-table">
+          <thead>
+            <tr>
+              <th>Vật phẩm</th>
+              <th>Nhóm</th>
+              <th>VP</th>
+              <th>Mô tả</th>
+              <th>Thao tác</th>
+            </tr>
+          </thead>
+          <tbody id="itemsTableBody">
+            <tr><td colspan="5" class="pf-state">Đang tải dữ liệu Items...</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pf-pagination" id="itemsPagination"></div>
+    </div>
+  </section>
+
+  <!-- TYPES & NATURES -->
+  <section class="pf-section" id="section-meta">
+    <div class="pf-card" style="margin-bottom:18px;">
+      <div class="pf-card-header">
+        <div>
+          <h3 class="pf-card-title">Hệ nguyên tố (Types)</h3>
+          <p class="pf-card-sub">18 hệ cơ bản kèm màu chuẩn và icon chính thức</p>
+        </div>
+      </div>
+      <div class="pf-card-body">
+        <div class="pf-type-swatch-grid" id="typesGrid">
+          <div class="pf-state">Đang tải Types...</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pf-card">
+      <div class="pf-card-header">
+        <div>
+          <h3 class="pf-card-title">Tính cách (Natures)</h3>
+          <p class="pf-card-sub">Chỉ số tăng và giảm theo từng tính cách</p>
+        </div>
+      </div>
+      <div class="pf-table-wrap">
+        <table class="pf-table">
+          <thead>
+            <tr>
+              <th>Nature</th>
+              <th>Tăng chỉ số (+)</th>
+              <th>Giảm chỉ số (−)</th>
+            </tr>
+          </thead>
+          <tbody id="naturesTableBody">
+            <tr><td colspan="3" class="pf-state">Đang tải Natures...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED TEAMS -->
+  <section class="pf-section" id="section-featured-teams">
+    <div class="pf-card">
+      <div class="pf-toolbar">
+        <div class="pf-search-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" class="pf-input" id="teamSearch" placeholder="Tìm đội hình theo tên hoặc mã rental...">
+        </div>
+        <button type="button" class="pf-btn pf-btn-primary" id="btnAddTeam" style="margin-left:auto;">+ Thêm đội hình</button>
+      </div>
+      <div class="pf-card-body">
+        <div class="pf-team-grid" id="featuredTeamsGrid">
+          <div class="pf-state">Đang tải Featured Teams...</div>
+        </div>
+      </div>
+      <div class="pf-pagination" id="teamsPagination"></div>
+    </div>
+  </section>
+
+  <!-- USERS & SYSTEM -->
+  <section class="pf-section" id="section-system">
+    <div class="pf-grid-3" style="margin-bottom:18px;">
+      <div class="pf-stat-card">
+        <div class="pf-stat-label"><span>Tài khoản</span></div>
+        <div class="pf-stat-value" id="sysUsersTotal">—</div>
+        <div class="pf-stat-meta" id="sysUsersSplit">Admin: — · User: —</div>
+      </div>
+      <div class="pf-stat-card dark-top">
+        <div class="pf-stat-label"><span>Import Jobs</span></div>
+        <div class="pf-stat-value" id="sysImportJobs">—</div>
+        <div class="pf-stat-meta">Bản ghi tác vụ nhập dữ liệu</div>
+      </div>
+      <div class="pf-stat-card">
+        <div class="pf-stat-label"><span>Audit Logs</span></div>
+        <div class="pf-stat-value" id="sysAuditLogs">—</div>
+        <div class="pf-stat-meta">Nhật ký hoạt động quản trị</div>
+      </div>
+    </div>
+
+    <div class="pf-card" style="margin-bottom:18px;">
+      <div class="pf-card-header">
+        <div>
+          <h3 class="pf-card-title">Quản lý tài khoản &amp; Phân quyền</h3>
+          <p class="pf-card-sub">Cấp quyền Admin/User, khoá/mở khoá hoặc xoá tài khoản</p>
+        </div>
+      </div>
+      <div class="pf-toolbar">
+        <div class="pf-search-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" class="pf-input" id="userSearch" placeholder="Tìm email hoặc tên hiển thị...">
+        </div>
+        <select class="pf-select" id="userRoleFilter">
+          <option value="">Tất cả quyền</option>
+          <option value="admin">Admin</option>
+          <option value="user">User</option>
+        </select>
+        <select class="pf-select" id="userActiveFilter">
+          <option value="">Tất cả trạng thái</option>
+          <option value="true">Đang hoạt động</option>
+          <option value="false">Đã khoá</option>
+        </select>
+      </div>
+      <div class="pf-table-wrap">
+        <table class="pf-table">
+          <thead>
+            <tr>
+              <th>Tài khoản</th>
+              <th>Quyền (Role)</th>
+              <th>Trạng thái</th>
+              <th>Ngày tạo</th>
+              <th>Thao tác</th>
+            </tr>
+          </thead>
+          <tbody id="usersTableBody">
+            <tr><td colspan="5" class="pf-state">Đang tải danh sách tài khoản...</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pf-pagination" id="usersPagination"></div>
+    </div>
+
+    <div class="pf-card" style="margin-bottom:18px;">
+      <div class="pf-card-header">
+        <div>
+          <h3 class="pf-card-title">Nhật ký thao tác (Audit Logs)</h3>
+          <p class="pf-card-sub">Lịch sử thêm, sửa, xoá và phân quyền gần đây</p>
+        </div>
+        <button type="button" class="pf-btn pf-btn-outline pf-btn-sm" id="btnRecheckHealth">Kiểm tra lại DB</button>
+      </div>
+      <div class="pf-table-wrap">
+        <table class="pf-table">
+          <thead>
+            <tr>
+              <th>Thời gian</th>
+              <th>Hành động</th>
+              <th>Đối tượng</th>
+              <th>Mô tả</th>
+              <th>Người thực hiện</th>
+            </tr>
+          </thead>
+          <tbody id="auditLogsTableBody">
+            <tr><td colspan="5" class="pf-state">Đang tải nhật ký...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="pf-card">
+      <div class="pf-card-header">
+        <div>
+          <h3 class="pf-card-title">Tình trạng kết nối</h3>
+          <p class="pf-card-sub">Kiểm tra từ <code>/api/v1/health/database</code></p>
+        </div>
+      </div>
+      <div class="pf-card-body">
+        <div class="pf-mini-list" id="systemHealthList">
+          <div class="pf-mini-row">
+            <span>Trạng thái Database</span>
+            <strong id="sysDbStatus">—</strong>
+          </div>
+          <div class="pf-mini-row">
+            <span>Tài khoản đang hoạt động</span>
+            <strong class="pf-mono" id="sysUsersActive">—</strong>
+          </div>
+          <div class="pf-mini-row">
+            <span>Tài khoản bị vô hiệu hoá</span>
+            <strong class="pf-mono" id="sysUsersInactive">—</strong>
+          </div>
+          <div class="pf-mini-row">
+            <span>Tổng đội hình người dùng</span>
+            <strong class="pf-mono" id="sysTeamsTotal">—</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- POKEMON DETAIL MODAL -->
+  <div class="pf-modal-backdrop" id="pokemonModal" role="dialog" aria-modal="true" aria-labelledby="modalPokeName">
+    <div class="pf-modal">
+      <div class="pf-modal-header">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <img src="./assets/images/pokeball-logo.svg" alt="" style="width:22px;height:22px;">
+          <div>
+            <div class="pf-mono" style="font-size:11.5px;color:var(--pf-muted);" id="modalPokeId">#0000</div>
+            <h3 style="margin:0;font-size:17px;text-transform:capitalize;" id="modalPokeName">Pokémon</h3>
+          </div>
+        </div>
+        <button type="button" class="pf-btn pf-btn-outline pf-btn-sm" id="modalCloseBtn">Đóng</button>
+      </div>
+      <div class="pf-modal-body" id="modalPokeBody">
+        <div class="pf-state">Đang tải thông tin...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FEATURED TEAM DETAIL MODAL -->
+  <div class="pf-modal-backdrop" id="teamModal" role="dialog" aria-modal="true" aria-labelledby="teamModalTitle">
+    <div class="pf-modal" style="max-width:660px;">
+      <div class="pf-modal-header">
+        <div>
+          <div id="teamModalCode" class="pf-rental-code" style="margin-bottom:4px;">CODE</div>
+          <h3 style="margin:0;font-size:17px;" id="teamModalTitle">Đội hình</h3>
+        </div>
+        <button type="button" class="pf-btn pf-btn-outline pf-btn-sm" id="teamModalCloseBtn">Đóng</button>
+      </div>
+      <div class="pf-modal-body" id="teamModalBody">
+        <div class="pf-state">Đang tải đội hình...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GENERIC CRUD FORM MODAL -->
+  <div class="pf-modal-backdrop" id="crudModal" role="dialog" aria-modal="true" aria-labelledby="crudModalTitle">
+    <div class="pf-modal" style="max-width:600px;">
+      <div class="pf-modal-header">
+        <h3 style="margin:0;font-size:17px;" id="crudModalTitle">Thêm mới</h3>
+        <button type="button" class="pf-btn pf-btn-outline pf-btn-sm" id="crudModalCloseBtn">Đóng</button>
+      </div>
+      <form id="crudForm">
+        <div class="pf-modal-body" id="crudModalBody"></div>
+        <div class="pf-modal-footer">
+          <button type="button" class="pf-btn pf-btn-outline" id="crudCancelBtn">Huỷ</button>
+          <button type="submit" class="pf-btn pf-btn-primary" id="crudSaveBtn">Lưu thay đổi</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="pf-toast" id="pfToast" role="status" aria-live="polite"></div>
+
+      </main>
+    </div>
+  </div>
+
+  
+  <script type="module" src="./assets/js/admin.js"></script>
+
+</body>
+</html>

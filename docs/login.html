@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PokeForge | Đăng nhập Quản trị</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/images/pokeball-logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/admin.css">
+</head>
+<body>
+  <div class="pf-auth-page">
+    <section class="pf-auth-visual">
+      <div class="pf-auth-brand">
+        <img src="./assets/images/pokeball-logo.svg" alt="PokeForge Pokéball Logo" class="pf-auth-brand-img">
+        <div class="pf-brand-text">
+          <span class="pf-brand-name" style="color:#fff;font-size:18px;">POKEFORGE</span>
+          <span class="pf-brand-sub" style="color:rgba(255,255,255,0.8);">Administration Console</span>
+        </div>
+      </div>
+
+      <div class="pf-auth-copy">
+        <h1>Trung tâm quản trị dữ liệu Pokémon</h1>
+        <p>
+          Theo dõi dữ liệu Pokédex, chiêu thức, đặc tính, vật phẩm và đội hình nổi bật của hệ thống PokeForge trong một giao diện gọn gàng và nhất quán.
+        </p>
+      </div>
+
+      <div class="pf-auth-meta">
+        <div>
+          <strong>REST</strong>
+          API v1 Connected
+        </div>
+        <div>
+          <strong>Firebase</strong>
+          Role-verified Auth
+        </div>
+        <div>
+          <strong>SQLite</strong>
+          Live Dataset
+        </div>
+      </div>
+    </section>
+
+    <section class="pf-auth-form-side">
+      <main class="pf-auth-card">
+        <div class="pf-auth-card-head">
+          <h2>Đăng nhập Admin</h2>
+          <p>Sử dụng tài khoản quản trị đã xác minh email.</p>
+        </div>
+
+        <form id="loginForm">
+          <div class="pf-field">
+            <label for="email">Email</label>
+            <input type="email" class="pf-input" id="email" placeholder="admin@example.com" autocomplete="email" required>
+          </div>
+
+          <div class="pf-field">
+            <label for="password">Mật khẩu</label>
+            <input type="password" class="pf-input" id="password" placeholder="Nhập mật khẩu" autocomplete="current-password" required>
+          </div>
+
+          <div id="errorMessage" class="pf-alert pf-alert-danger d-none" role="alert"></div>
+
+          <button type="submit" id="loginButton" class="pf-btn pf-btn-primary" style="width:100%;height:40px;">
+            Đăng nhập
+          </button>
+
+          <button type="button" id="resendVerificationButton" class="pf-btn pf-btn-outline d-none" style="width:100%;height:38px;margin-top:10px;">
+            Gửi lại email xác minh
+          </button>
+        </form>
+
+        <p style="margin:20px 0 0;text-align:center;font-size:12px;color:var(--pf-muted);">
+          PokeForge Admin · GitHub Pages
+        </p>
+      </main>
+    </section>
+  </div>
+
+  <script type="module">
+    import {
+      login,
+      sendVerificationEmail
+    } from "./assets/js/auth.js";
+    import { DASHBOARD_PAGE } from "./assets/js/config.js";
+
+    const form = document.getElementById("loginForm");
+    const button = document.getElementById("loginButton");
+    const errorMessage = document.getElementById("errorMessage");
+    const resendButton = document.getElementById("resendVerificationButton");
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      button.disabled = true;
+      button.textContent = "Đang đăng nhập...";
+      errorMessage.className = "pf-alert pf-alert-danger d-none";
+      resendButton.classList.add("d-none");
+
+      try {
+        const email = document.getElementById("email").value.trim();
+        const password = document.getElementById("password").value;
+
+        const user = await login(email, password);
+
+        if (user.role !== "admin") {
+          throw new Error("Tài khoản của bạn không có quyền quản trị.");
+        }
+
+        window.location.replace(DASHBOARD_PAGE);
+
+      } catch (error) {
+        errorMessage.textContent =
+          error.code === "auth/invalid-credential"
+            ? "Email hoặc mật khẩu không chính xác."
+            : error.message || "Đăng nhập thất bại.";
+
+        errorMessage.className = "pf-alert pf-alert-danger";
+
+        if (error.code === "auth/email-not-verified") {
+          resendButton.classList.remove("d-none");
+        }
+
+      } finally {
+        button.disabled = false;
+        button.textContent = "Đăng nhập";
+      }
+    });
+
+    resendButton.addEventListener("click", async () => {
+      resendButton.disabled = true;
+      resendButton.textContent = "Đang gửi...";
+
+      try {
+        await sendVerificationEmail();
+
+        errorMessage.textContent =
+          "Đã gửi email xác minh. Vui lòng kiểm tra hộp thư đến và thư rác (Spam).";
+        errorMessage.className = "pf-alert pf-alert-success";
+
+      } catch (error) {
+        console.error("[AUTH]", error);
+
+        errorMessage.textContent =
+          error.code === "auth/too-many-requests"
+            ? "Bạn đã gửi yêu cầu quá nhiều lần. Vui lòng chờ vài phút rồi thử lại."
+            : `${error.code || "Error"}: ${error.message}`;
+        errorMessage.className = "pf-alert pf-alert-danger";
+
+      } finally {
+        resendButton.disabled = false;
+        resendButton.textContent = "Gửi lại email xác minh";
+      }
+    });
+  </script>
+</body>
+</html>

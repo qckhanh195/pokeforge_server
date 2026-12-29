@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PokeForge Admin</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/images/pokeball-logo.svg">
+  <link rel="stylesheet" href="./assets/css/admin.css">
+  <style>
+    .pf-boot-screen {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      background: var(--pf-bg);
+      color: var(--pf-ink-2);
+      text-align: center;
+      padding: 24px;
+    }
+    .pf-boot-logo {
+      width: 56px;
+      height: 56px;
+    }
+  </style>
+</head>
+<body>
+  <main class="pf-boot-screen">
+    <img src="./assets/images/pokeball-logo.svg" alt="PokeForge" class="pf-boot-logo">
+    <h1 style="margin:0;font-size:20px;font-weight:800;letter-spacing:0.04em;">
+      POKE<span style="color:var(--pf-red);">FORGE</span>
+    </h1>
+    <p style="margin:0;font-size:13.5px;color:var(--pf-muted);" id="bootMessage">
+      Đang kiểm tra phiên đăng nhập...
+    </p>
+    <div style="display:flex;gap:8px;margin-top:6px;">
+      <a href="./login.html" class="pf-btn pf-btn-primary pf-btn-sm">Đăng nhập</a>
+      <a href="./dashboard.html" class="pf-btn pf-btn-outline pf-btn-sm">Mở Dashboard</a>
+    </div>
+  </main>
+
+  <script type="module">
+    import { observeAuth } from "./assets/js/auth.js";
+    import { LOGIN_PAGE, DASHBOARD_PAGE } from "./assets/js/config.js";
+
+    const fallbackTimer = setTimeout(() => {
+      window.location.replace(LOGIN_PAGE);
+    }, 4000);
+
+    observeAuth((firebaseUser) => {
+      clearTimeout(fallbackTimer);
+      if (firebaseUser) {
+        window.location.replace(DASHBOARD_PAGE);
+      } else {
+        window.location.replace(LOGIN_PAGE);
+      }
+    });
+  </script>
+</body>
+</html>
