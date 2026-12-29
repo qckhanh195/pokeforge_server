@@ -4,6 +4,10 @@ from app.repositories.pokemon_repository import PokemonRepository
 def serialize_pokemon(pokemon):
     pokemon_types = PokemonRepository.get_types(pokemon.id)
     pokemon_stats = PokemonRepository.get_stats(pokemon.id)
+    pokemon_abilities = sorted(
+        list(pokemon.abilities or []),
+        key=lambda a: (a.slot or 1),
+    )
 
     image_urls = pokemon.image_urls if isinstance(pokemon.image_urls, list) else []
     if not image_urls and pokemon.image_url:
@@ -14,6 +18,9 @@ def serialize_pokemon(pokemon):
         "national_id": pokemon.national_id,
         "name": pokemon.name,
         "slug": pokemon.slug,
+        "description": pokemon.description,
+        "genus": pokemon.genus,
+        "generation": pokemon.generation,
         "height": pokemon.height,
         "weight": pokemon.weight,
         "image_url": pokemon.image_url or (image_urls[0] if image_urls else None),
@@ -30,6 +37,17 @@ def serialize_pokemon(pokemon):
                 "color": item.type.color,
             }
             for item in pokemon_types
+        ],
+
+        "abilities": [
+            {
+                "id": item.ability.id,
+                "name": item.ability.name,
+                "slug": item.ability.slug,
+                "is_hidden": bool(item.is_hidden),
+            }
+            for item in pokemon_abilities
+            if item.ability is not None
         ],
 
         "stats": {

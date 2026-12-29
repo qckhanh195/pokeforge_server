@@ -53,6 +53,7 @@ def serialize_nature(item):
     return {
         "id": item.id,
         "name": item.name,
+        "slug": item.name.lower(),
         "increased_stat": item.increased_stat,
         "decreased_stat": item.decreased_stat,
     }

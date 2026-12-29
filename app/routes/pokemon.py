@@ -90,6 +90,35 @@ def pokemon_list():
         }), 500
 
 
+@pokemon_bp.get("/pokemon/slug/<string:slug>")
+def pokemon_detail_by_slug(slug):
+    try:
+        from app.models import Pokemon
+        from app.services.pokemon_service import serialize_pokemon
+
+        pokemon = Pokemon.query.filter_by(slug=slug.strip().lower()).first()
+        if pokemon is None:
+            return jsonify({
+                "status": "error",
+                "message": "Pokémon not found",
+            }), 404
+
+        return jsonify({
+            "status": "success",
+            "data": serialize_pokemon(pokemon),
+        }), 200
+
+    except Exception:
+        current_app.logger.exception(
+            "Failed to retrieve Pokémon by slug: %s",
+            slug
+        )
+        return jsonify({
+            "status": "error",
+            "message": "Unable to retrieve Pokémon",
+        }), 500
+
+
 @pokemon_bp.get("/pokemon/<int:pokemon_id>")
 def pokemon_detail(pokemon_id):
     try:

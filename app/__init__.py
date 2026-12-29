@@ -23,6 +23,11 @@ def create_app(config_class=Config):
     migrate.init_app(flask_app, db)
     cors_origins = flask_app.config.get("CORS_ORIGINS", ["*"])
     allow_credentials = "*" not in cors_origins
+    if "*" not in cors_origins:
+        import re
+        cors_origins = list(cors_origins) + [
+            re.compile(r"^https?://(localhost|127\.0\.0\.1)(:\d+)?$"),
+        ]
     cors.init_app(
         flask_app,
         resources={r"/api/*": {"origins": cors_origins}},

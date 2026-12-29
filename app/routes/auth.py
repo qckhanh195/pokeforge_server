@@ -100,6 +100,33 @@ def get_current_user():
     }), 200
 
 
+@auth_bp.patch("/me")
+@auth_required
+def update_current_user():
+    payload = request.get_json(silent=True) or {}
+    user = g.current_user
+
+    if "display_name" in payload:
+        name = str(payload.get("display_name") or "").strip()
+        if name:
+            user.display_name = name[:100]
+
+    if "avatar_url" in payload:
+        avatar = payload.get("avatar_url")
+        user.avatar_url = str(avatar).strip()[:500] if avatar else None
+
+    from app.extensions import db
+    db.session.commit()
+
+    return jsonify({
+        "status": "success",
+        "message": "Profile updated successfully",
+        "data": {
+            "user": serialize_user(user),
+        },
+    }), 200
+
+
 @auth_bp.post("/logout")
 def logout_account():
     session.clear()
