@@ -21,7 +21,12 @@ def create_app(config_class=Config):
 
     db.init_app(flask_app)
     migrate.init_app(flask_app, db)
-    cors.init_app(flask_app)
+    cors.init_app(
+        flask_app,
+        resources={r"/api/*": {"origins": "*"}},
+        allow_headers=["Content-Type", "Authorization"],
+        methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    )
 
     # Initialize Firebase
     init_firebase(flask_app)

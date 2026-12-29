@@ -1,44 +1,56 @@
-import firebase_admin
-
+import json
 from pathlib import Path
+
+import firebase_admin
 from firebase_admin import credentials
 
 
 def init_firebase(app):
-    """
-    Initialize Firebase Admin SDK.
-    """
+    """Initialize Firebase Admin SDK from JSON env var or credentials file."""
 
-    credentials_path = app.config.get("FIREBASE_CREDENTIALS")
+    raw_json = (app.config.get("FIREBASE_CREDENTIALS_JSON") or "").strip()
+    credentials_path = (app.config.get("FIREBASE_CREDENTIALS") or "").strip()
 
-    if not credentials_path:
-        app.extensions["firebase_app"] = None
-        app.logger.warning("Firebase credentials not configured.")
-        return
+    # Fallback: if raw JSON was placed directly in FIREBASE_CREDENTIALS
+    if not raw_json and credentials_path.startswith("{"):
+        raw_json = credentials_path
+        credentials_path = ""
 
-    credentials_path = Path(credentials_path)
-
-    if not credentials_path.is_absolute():
-        credentials_path = Path(app.root_path).parent / credentials_path
-
-    if not credentials_path.exists():
+    if not raw_json and not credentials_path:
         app.extensions["firebase_app"] = None
         app.logger.warning(
-            "Firebase credentials file not found: %s",
-            credentials_path
+            "Firebase credentials not configured. Set FIREBASE_CREDENTIALS or FIREBASE_CREDENTIALS_JSON."
         )
         return
 
     try:
-        firebase_app = firebase_admin.get_app("pokeforge")
+        try:
+            firebase_app = firebase_admin.get_app("pokeforge")
+        except ValueError:
+            if raw_json:
+                service_account_info = json.loads(raw_json)
+                credential = credentials.Certificate(service_account_info)
+            else:
+                path = Path(credentials_path)
+                if not path.is_absolute():
+                    project_root = Path(app.root_path).parent
+                    path = project_root / path
 
-    except ValueError:
-        credential = credentials.Certificate(str(credentials_path))
+                if not path.is_file():
+                    app.extensions["firebase_app"] = None
+                    app.logger.error("Firebase credentials file not found: %s", path)
+                    return
 
-        firebase_app = firebase_admin.initialize_app(
-            credential,
-            name="pokeforge"
-        )
+                credential = credentials.Certificate(str(path))
 
-    app.extensions["firebase_app"] = firebase_app
-    app.logger.info("Firebase Admin SDK initialized.")
+            firebase_app = firebase_admin.initialize_app(
+                credential,
+                name="pokeforge"
+            )
+
+        app.extensions["firebase_app"] = firebase_app
+        app.logger.info("Firebase Admin SDK initialized successfully.")
+
+    except Exception:
+        app.extensions["firebase_app"] = None
+        app.logger.exception("Failed to initialize Firebase Admin SDK.")

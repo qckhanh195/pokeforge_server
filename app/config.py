@@ -40,6 +40,10 @@ class Config:
         "FIREBASE_CREDENTIALS",
         ""
     )
+    FIREBASE_CREDENTIALS_JSON = os.getenv(
+        "FIREBASE_CREDENTIALS_JSON",
+        ""
+    )
 
     # Session security
     SESSION_COOKIE_HTTPONLY = True

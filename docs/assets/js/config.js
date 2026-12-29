@@ -1,24 +1,47 @@
 // Cấu hình URL backend API cho GitHub Pages.
-// Thay DEFAULT_API_BASE bằng URL server thật khi deploy (vd: "https://api.yourdomain.com/api/v1").
-// Có thể ghi đè tạm qua query string ?api=https://... hoặc localStorage.setItem("pf_api_base", "...").
+// Thay DEFAULT_API_BASE bằng URL server HTTPS thật khi deploy (vd: "https://api.yourdomain.com/api/v1").
+// Có thể ghi đè tạm qua query string ?api=https://... hoặc ô "Cấu hình API Server" ở trang login.
 const DEFAULT_API_BASE = "http://127.0.0.1:5000/api/v1";
+const STORAGE_KEY = "pf_api_base";
+
+function normalizeApiUrl(url) {
+  return String(url || "").trim().replace(/\/+$/, "");
+}
 
 function resolveApiBase() {
   try {
     const params = new URLSearchParams(window.location.search);
     const fromQuery = params.get("api");
     if (fromQuery && /^https?:\/\//i.test(fromQuery)) {
-      const cleaned = fromQuery.replace(/\/+$/, "");
-      localStorage.setItem("pf_api_base", cleaned);
+      const cleaned = normalizeApiUrl(fromQuery);
+      localStorage.setItem(STORAGE_KEY, cleaned);
       return cleaned;
     }
-    const fromStorage = localStorage.getItem("pf_api_base");
+    const fromStorage = localStorage.getItem(STORAGE_KEY);
     if (fromStorage && /^https?:\/\//i.test(fromStorage)) {
-      return fromStorage.replace(/\/+$/, "");
+      return normalizeApiUrl(fromStorage);
     }
   } catch {
     // ignore storage errors
   }
+  return DEFAULT_API_BASE;
+}
+
+export function getApiBase() {
+  return resolveApiBase();
+}
+
+export function setApiBase(url) {
+  const cleaned = normalizeApiUrl(url);
+  if (!/^https?:\/\//i.test(cleaned)) {
+    throw new Error("URL API phải bắt đầu bằng http:// hoặc https://");
+  }
+  localStorage.setItem(STORAGE_KEY, cleaned);
+  return cleaned;
+}
+
+export function resetApiBase() {
+  localStorage.removeItem(STORAGE_KEY);
   return DEFAULT_API_BASE;
 }
 
