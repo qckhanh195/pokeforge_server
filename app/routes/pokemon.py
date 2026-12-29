@@ -1,4 +1,5 @@
-from flask import Blueprint, jsonify, request
+
+from flask import Blueprint, jsonify, request, current_app
 
 from app.services.pokemon_service import (
     get_pokemon_list,
@@ -28,9 +29,8 @@ def parse_boolean(value):
 def pokemon_list():
     try:
         page = max(request.args.get("page", 1, type=int), 1)
-        per_page = request.args.get(
-            "per_page", 20, type=int
-        )
+
+        per_page = request.args.get("per_page", 20, type=int)
         per_page = min(max(per_page, 1), 100)
 
         search = request.args.get("search")
@@ -80,6 +80,10 @@ def pokemon_list():
         }), 200
 
     except Exception:
+        current_app.logger.exception(
+            "Failed to retrieve Pokémon list"
+        )
+
         return jsonify({
             "status": "error",
             "message": "Unable to retrieve Pokémon",
@@ -103,6 +107,11 @@ def pokemon_detail(pokemon_id):
         }), 200
 
     except Exception:
+        current_app.logger.exception(
+            "Failed to retrieve Pokémon detail: %s",
+            pokemon_id
+        )
+
         return jsonify({
             "status": "error",
             "message": "Unable to retrieve Pokémon",
