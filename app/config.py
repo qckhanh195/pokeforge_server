@@ -19,16 +19,16 @@ class Config:
 
     DEBUG = os.getenv("FLASK_DEBUG", "False").lower() == "true"
 
-    # SQLite
+    # Database
     INSTANCE_DIR = BASE_DIR / "instance"
     INSTANCE_DIR.mkdir(parents=True, exist_ok=True)
 
-    DATABASE_PATH = INSTANCE_DIR / "pokeforge.db"
-
-    SQLALCHEMY_DATABASE_URI = (
-        f"sqlite:///{DATABASE_PATH.as_posix()}"
+    DATABASE_PATH = os.getenv(
+        "DATABASE_PATH",
+        str(INSTANCE_DIR / "pokeforge.db")
     )
 
+    SQLALCHEMY_DATABASE_URI = f"sqlite:///{Path(DATABASE_PATH).as_posix()}"
     SQLALCHEMY_TRACK_MODIFICATIONS = False
 
     # Upload
