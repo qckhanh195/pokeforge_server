@@ -1,0 +1,74 @@
+from flask import Blueprint, jsonify, g, current_app, request
+from firebase_admin import auth as firebase_auth
+
+from app.auth.service import (
+    sync_user_from_firebase,
+    serialize_user
+)
+
+from app.auth.decorators import auth_required
+
+
+auth_bp = Blueprint("auth", __name__)
+
+
+@auth_bp.post("/sync")
+def sync_account():
+
+    firebase_app = current_app.extensions.get("firebase_app")
+
+    if firebase_app is None:
+        return jsonify({
+            "status": "error",
+            "message": "Authentication service unavailable"
+        }), 503
+
+    authorization = request.headers.get("Authorization", "")
+
+    if not authorization.startswith("Bearer "):
+        return jsonify({
+            "status": "error",
+            "message": "Missing authentication token"
+        }), 401
+
+    token = authorization.split(" ", 1)[1].strip()
+
+    try:
+        decoded_token = firebase_auth.verify_id_token(
+            token,
+            app=firebase_app
+        )
+
+        user = sync_user_from_firebase(decoded_token)
+
+        return jsonify({
+            "status": "success",
+            "message": "Account synchronized successfully",
+            "data": {
+                "user": serialize_user(user)
+            }
+        }), 200
+
+    except ValueError as error:
+        return jsonify({
+            "status": "error",
+            "message": str(error)
+        }), 409
+
+    except Exception:
+        return jsonify({
+            "status": "error",
+            "message": "Unable to synchronize account"
+        }), 401
+
+
+@auth_bp.get("/me")
+@auth_required
+def get_current_user():
+
+    return jsonify({
+        "status": "success",
+        "data": {
+            "user": serialize_user(g.current_user)
+        }
+    }), 200

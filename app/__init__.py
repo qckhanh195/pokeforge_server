@@ -1,28 +1,25 @@
 
 from flask import Flask, jsonify
-
+from app.auth.firebase import init_firebase
 from app.config import Config
 from app.extensions import db, migrate, cors
 from app.routes import register_routes
 
 
 def create_app(config_class=Config):
-    flask_app = Flask(
-        __name__,
-        instance_relative_config=True
-    )
+    flask_app = Flask(__name__, instance_relative_config=True)
 
     flask_app.config.from_object(config_class)
 
-    # Initialize extensions
     db.init_app(flask_app)
     migrate.init_app(flask_app, db)
     cors.init_app(flask_app)
 
-    # Import models
+    # Initialize Firebase
+    init_firebase(flask_app)
+
     import app.models
 
-    # Register routes
     register_routes(flask_app)
 
     @flask_app.errorhandler(404)
@@ -35,7 +32,6 @@ def create_app(config_class=Config):
     @flask_app.errorhandler(500)
     def internal_error(error):
         db.session.rollback()
-
         return jsonify({
             "status": "error",
             "message": "Internal server error"
