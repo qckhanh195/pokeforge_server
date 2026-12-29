@@ -137,7 +137,16 @@ export async function getCurrentUser() {
 
 // Logout
 export async function logout() {
-    await signOut(auth);
+    try {
+        await fetch(`${API_BASE_URL}/auth/logout`, {
+            method: "POST",
+            credentials: "same-origin"
+        });
+    } finally {
+        await signOut(auth);
+    }
+
+    window.location.replace("/admin/login");
 }
 
 // Listen to authentication changes

@@ -1,0 +1,1533 @@
+/* ==========================================================================
+   PokeForge Admin — Red & White Pokedex Design System
+   ========================================================================== */
+
+:root {
+  --pf-red: #D62828;
+  --pf-red-dark: #B91C1C;
+  --pf-red-soft: #FEF2F2;
+  --pf-red-border: #FECACA;
+  --pf-ink: #18181B;
+  --pf-ink-2: #3F3F46;
+  --pf-muted: #71717A;
+  --pf-band: #1F2429;
+  --pf-bg: #F6F6F7;
+  --pf-surface: #FFFFFF;
+  --pf-surface-alt: #FAFAFA;
+  --pf-border: #E5E7EB;
+  --pf-border-strong: #D4D4D8;
+  --pf-green: #15803D;
+  --pf-green-soft: #F0FDF4;
+  --pf-amber: #B45309;
+  --pf-amber-soft: #FFFBEB;
+  --pf-blue: #1D4ED8;
+  --pf-blue-soft: #EFF6FF;
+
+  --pf-radius-sm: 6px;
+  --pf-radius: 10px;
+  --pf-radius-lg: 14px;
+  --pf-sidebar-w: 248px;
+  --pf-topbar-h: 64px;
+
+  --pf-font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --pf-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --pf-shadow-xs: 0 1px 2px rgba(24, 24, 27, 0.04);
+  --pf-shadow-sm: 0 2px 8px rgba(24, 24, 27, 0.06);
+  --pf-shadow-md: 0 10px 28px rgba(24, 24, 27, 0.12);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: var(--pf-bg);
+  color: var(--pf-ink);
+  font-family: var(--pf-font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.pf-mono {
+  font-family: var(--pf-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.pf-num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   Layout Shell
+   ========================================================================== */
+
+.pf-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.pf-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: var(--pf-sidebar-w);
+  background: var(--pf-surface);
+  border-right: 1px solid var(--pf-border);
+  display: flex;
+  flex-direction: column;
+  z-index: 40;
+  transition: transform 0.2s ease;
+}
+
+.pf-sidebar-brand {
+  height: var(--pf-topbar-h);
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 0 18px;
+  border-bottom: 1px solid var(--pf-border);
+  text-decoration: none;
+  color: var(--pf-ink);
+  position: relative;
+}
+
+.pf-sidebar-brand::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--pf-red);
+}
+
+.pf-logo-img {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  display: block;
+}
+
+.pf-brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.pf-brand-name {
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--pf-ink);
+}
+
+.pf-brand-name span {
+  color: var(--pf-red);
+}
+
+.pf-brand-sub {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--pf-muted);
+  margin-top: 2px;
+}
+
+.pf-nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.pf-nav-group {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pf-muted);
+  padding: 12px 10px 6px;
+}
+
+.pf-nav-group:first-child {
+  padding-top: 2px;
+}
+
+.pf-nav-item {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--pf-ink-2);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: var(--pf-radius-sm);
+  cursor: pointer;
+  text-align: left;
+  text-decoration: none;
+  transition: background 0.12s ease, color 0.12s ease;
+  position: relative;
+}
+
+.pf-nav-item:hover {
+  background: var(--pf-bg);
+  color: var(--pf-ink);
+}
+
+.pf-nav-item.active {
+  background: var(--pf-red-soft);
+  color: var(--pf-red);
+  font-weight: 600;
+}
+
+.pf-nav-item.active::before {
+  content: "";
+  position: absolute;
+  left: -12px;
+  top: 6px;
+  bottom: 6px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--pf-red);
+}
+
+.pf-nav-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  opacity: 0.85;
+}
+
+.pf-nav-item.active .pf-nav-icon {
+  opacity: 1;
+}
+
+.pf-nav-count {
+  margin-left: auto;
+  font-family: var(--pf-font-mono);
+  font-size: 11px;
+  color: var(--pf-muted);
+  background: var(--pf-bg);
+  padding: 1px 6px;
+  border-radius: 999px;
+}
+
+.pf-nav-item.active .pf-nav-count {
+  background: #FEE2E2;
+  color: var(--pf-red-dark);
+}
+
+.pf-sidebar-footer {
+  padding: 12px;
+  border-top: 1px solid var(--pf-border);
+  background: var(--pf-surface-alt);
+}
+
+.pf-db-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--pf-ink-2);
+  padding: 7px 10px;
+  border-radius: var(--pf-radius-sm);
+  background: var(--pf-surface);
+  border: 1px solid var(--pf-border);
+}
+
+.pf-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--pf-muted);
+  flex-shrink: 0;
+}
+
+.pf-dot.online {
+  background: #16A34A;
+}
+
+.pf-dot.offline {
+  background: var(--pf-red);
+}
+
+/* Main Area */
+.pf-main {
+  flex: 1;
+  margin-left: var(--pf-sidebar-w);
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.pf-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  height: var(--pf-topbar-h);
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--pf-border);
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.pf-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.pf-mobile-toggle {
+  display: none;
+  border: 1px solid var(--pf-border);
+  background: var(--pf-surface);
+  color: var(--pf-ink);
+  width: 36px;
+  height: 36px;
+  border-radius: var(--pf-radius-sm);
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.pf-page-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--pf-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pf-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.pf-admin-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px 5px 6px;
+  background: var(--pf-surface-alt);
+  border: 1px solid var(--pf-border);
+  border-radius: 999px;
+}
+
+.pf-admin-avatar {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--pf-red);
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-transform: uppercase;
+}
+
+.pf-admin-email {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--pf-ink-2);
+  max-width: 190px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pf-content {
+  padding: 24px;
+  max-width: 1360px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.pf-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(24, 24, 27, 0.35);
+  z-index: 35;
+}
+
+.pf-backdrop.show {
+  display: block;
+}
+
+/* ==========================================================================
+   Buttons & Inputs
+   ========================================================================== */
+
+.pf-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 7px 13px;
+  border-radius: var(--pf-radius-sm);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.pf-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.pf-btn-primary {
+  background: var(--pf-red);
+  color: #FFFFFF;
+  border-color: var(--pf-red);
+}
+
+.pf-btn-primary:hover:not(:disabled) {
+  background: var(--pf-red-dark);
+  border-color: var(--pf-red-dark);
+}
+
+.pf-btn-outline {
+  background: var(--pf-surface);
+  color: var(--pf-ink);
+  border-color: var(--pf-border-strong);
+}
+
+.pf-btn-outline:hover:not(:disabled) {
+  background: var(--pf-bg);
+  border-color: var(--pf-ink-2);
+}
+
+.pf-btn-danger-outline {
+  background: var(--pf-surface);
+  color: var(--pf-red);
+  border-color: var(--pf-red-border);
+}
+
+.pf-btn-danger-outline:hover:not(:disabled) {
+  background: var(--pf-red-soft);
+  border-color: var(--pf-red);
+}
+
+.pf-btn-sm {
+  font-size: 12.5px;
+  padding: 5px 10px;
+}
+
+.pf-input,
+.pf-select {
+  height: 36px;
+  padding: 0 11px;
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--pf-ink);
+  background: var(--pf-surface);
+  border: 1px solid var(--pf-border-strong);
+  border-radius: var(--pf-radius-sm);
+  outline: none;
+  transition: border-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+.pf-input:focus,
+.pf-select:focus {
+  border-color: var(--pf-red);
+  box-shadow: 0 0 0 3px rgba(214, 40, 40, 0.12);
+}
+
+.pf-search-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 200px;
+  max-width: 340px;
+}
+
+.pf-search-wrap svg {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 15px;
+  height: 15px;
+  color: var(--pf-muted);
+  pointer-events: none;
+}
+
+.pf-search-wrap .pf-input {
+  width: 100%;
+  padding-left: 33px;
+}
+
+/* ==========================================================================
+   Section Header & Hero Banner (Dashboard)
+   ========================================================================== */
+
+.pf-hero {
+  background: var(--pf-red);
+  color: #FFFFFF;
+  border-radius: var(--pf-radius-lg);
+  padding: 22px 26px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--pf-red-dark);
+}
+
+.pf-hero::after {
+  content: "";
+  position: absolute;
+  right: -36px;
+  top: -48px;
+  width: 210px;
+  height: 210px;
+  background: url("/static/images/pokeball-logo.svg") no-repeat center / contain;
+  opacity: 0.14;
+  pointer-events: none;
+}
+
+.pf-hero-content {
+  position: relative;
+  z-index: 1;
+}
+
+.pf-hero-kicker {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.18);
+  padding: 3px 8px;
+  border-radius: 4px;
+  margin-bottom: 8px;
+}
+
+.pf-hero h2 {
+  margin: 0 0 4px;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.pf-hero p {
+  margin: 0;
+  font-size: 13.5px;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.pf-hero-actions {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.pf-btn-white {
+  background: #FFFFFF;
+  color: var(--pf-red);
+  border-color: #FFFFFF;
+}
+
+.pf-btn-white:hover:not(:disabled) {
+  background: var(--pf-red-soft);
+}
+
+/* ==========================================================================
+   Cards & Stats
+   ========================================================================== */
+
+.pf-card {
+  background: var(--pf-surface);
+  border: 1px solid var(--pf-border);
+  border-radius: var(--pf-radius);
+  box-shadow: var(--pf-shadow-xs);
+}
+
+.pf-card-header {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--pf-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.pf-card-title {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--pf-ink);
+}
+
+.pf-card-sub {
+  margin: 2px 0 0;
+  font-size: 12.5px;
+  color: var(--pf-muted);
+}
+
+.pf-card-body {
+  padding: 18px;
+}
+
+.pf-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.pf-stat-card {
+  background: var(--pf-surface);
+  border: 1px solid var(--pf-border);
+  border-top: 3px solid var(--pf-red);
+  border-radius: var(--pf-radius);
+  padding: 16px 18px;
+  box-shadow: var(--pf-shadow-xs);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pf-stat-card.dark-top {
+  border-top-color: var(--pf-band);
+}
+
+.pf-stat-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--pf-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.pf-stat-value {
+  font-family: var(--pf-font-mono);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--pf-ink);
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+.pf-stat-meta {
+  font-size: 12px;
+  color: var(--pf-muted);
+}
+
+.pf-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.pf-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.pf-mini-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.pf-mini-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--pf-border);
+  font-size: 13.5px;
+}
+
+.pf-mini-row:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.pf-mini-row:first-child {
+  padding-top: 0;
+}
+
+/* Pokemon Quick Preview Grid */
+.pf-poke-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+.pf-poke-tile {
+  border: 1px solid var(--pf-border);
+  border-radius: var(--pf-radius);
+  padding: 12px;
+  background: var(--pf-surface);
+  cursor: pointer;
+  transition: border-color 0.14s ease, transform 0.14s ease, box-shadow 0.14s ease;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.pf-poke-tile:hover {
+  border-color: var(--pf-red);
+  transform: translateY(-2px);
+  box-shadow: var(--pf-shadow-sm);
+}
+
+.pf-poke-tile img {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+}
+
+.pf-poke-tile-id {
+  font-family: var(--pf-font-mono);
+  font-size: 11px;
+  color: var(--pf-muted);
+}
+
+.pf-poke-tile-name {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--pf-ink);
+  text-transform: capitalize;
+}
+
+/* ==========================================================================
+   Toolbar & Data Tables
+   ========================================================================== */
+
+.pf-toolbar {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--pf-border);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  background: var(--pf-surface-alt);
+}
+
+.pf-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.pf-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.pf-table thead th {
+  text-align: left;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--pf-muted);
+  background: var(--pf-surface);
+  padding: 11px 16px;
+  border-bottom: 1px solid var(--pf-border);
+  white-space: nowrap;
+}
+
+.pf-table tbody td {
+  padding: 11px 16px;
+  border-bottom: 1px solid var(--pf-border);
+  color: var(--pf-ink-2);
+  vertical-align: middle;
+}
+
+.pf-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.pf-table tbody tr:hover {
+  background: var(--pf-surface-alt);
+}
+
+.pf-table tbody tr.clickable {
+  cursor: pointer;
+}
+
+.pf-poke-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pf-sprite {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  background: var(--pf-bg);
+  border: 1px solid var(--pf-border);
+  border-radius: 8px;
+  padding: 2px;
+  flex-shrink: 0;
+}
+
+.pf-name-strong {
+  font-weight: 600;
+  color: var(--pf-ink);
+  text-transform: capitalize;
+}
+
+.pf-desc-cell {
+  max-width: 340px;
+  color: var(--pf-muted);
+  font-size: 12.5px;
+}
+
+/* Badges & Type Pills */
+.pf-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.pf-badge-red {
+  background: var(--pf-red-soft);
+  color: var(--pf-red-dark);
+  border-color: var(--pf-red-border);
+}
+
+.pf-badge-gray {
+  background: var(--pf-bg);
+  color: var(--pf-ink-2);
+  border-color: var(--pf-border);
+}
+
+.pf-badge-green {
+  background: var(--pf-green-soft);
+  color: var(--pf-green);
+  border-color: #BBF7D0;
+}
+
+.pf-badge-amber {
+  background: var(--pf-amber-soft);
+  color: var(--pf-amber);
+  border-color: #FDE68A;
+}
+
+.pf-badge-blue {
+  background: var(--pf-blue-soft);
+  color: var(--pf-blue);
+  border-color: #BFDBFE;
+}
+
+.pf-type-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 3px 9px;
+  border-radius: 999px;
+  color: #FFFFFF;
+  background: var(--pf-band);
+  white-space: nowrap;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.25);
+  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.14);
+}
+
+.pf-type-pill.has-icon {
+  padding-left: 5px;
+}
+
+.pf-type-icon {
+  width: 15px;
+  height: 15px;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.2));
+}
+
+.pf-cat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 9px 3px 6px;
+  border-radius: 999px;
+  white-space: nowrap;
+  color: #FFFFFF;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.25);
+  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.16);
+}
+
+.pf-cat-physical {
+  background: #C2410C;
+  border: 1px solid #9A3412;
+}
+
+.pf-cat-special {
+  background: #1D4ED8;
+  border: 1px solid #1E40AF;
+}
+
+.pf-cat-status {
+  background: #52525B;
+  border: 1px solid #3F3F46;
+}
+
+.pf-team-card.clickable {
+  cursor: pointer;
+  transition: border-color 0.14s ease, box-shadow 0.14s ease, transform 0.14s ease;
+}
+
+.pf-team-card.clickable:hover {
+  border-color: var(--pf-red);
+  box-shadow: var(--pf-shadow-sm);
+  transform: translateY(-2px);
+}
+
+.pf-row-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.pf-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.pf-form-grid .full {
+  grid-column: 1 / -1;
+}
+
+.pf-textarea {
+  width: 100%;
+  min-height: 76px;
+  padding: 8px 11px;
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--pf-ink);
+  background: var(--pf-surface);
+  border: 1px solid var(--pf-border-strong);
+  border-radius: var(--pf-radius-sm);
+  resize: vertical;
+  outline: none;
+}
+
+.pf-textarea:focus {
+  border-color: var(--pf-red);
+  box-shadow: 0 0 0 3px rgba(214, 40, 40, 0.12);
+}
+
+.pf-check-row {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  padding: 6px 0;
+}
+
+.pf-check-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--pf-ink);
+  cursor: pointer;
+}
+
+.pf-modal-footer {
+  padding: 14px 20px;
+  border-top: 1px solid var(--pf-border);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  background: var(--pf-surface-alt);
+}
+
+.pf-team-slot-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.pf-team-slot {
+  border: 1px solid var(--pf-border);
+  border-radius: var(--pf-radius);
+  padding: 11px 12px;
+  background: var(--pf-surface-alt);
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.pf-team-slot-img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  background: var(--pf-surface);
+  border: 1px solid var(--pf-border);
+  border-radius: 8px;
+  padding: 2px;
+  flex-shrink: 0;
+}
+
+.pf-toast {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 90;
+  background: var(--pf-band);
+  color: #FFFFFF;
+  padding: 11px 16px;
+  border-radius: var(--pf-radius-sm);
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: var(--pf-shadow-md);
+  border-left: 4px solid #16A34A;
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.pf-toast.error {
+  border-left-color: var(--pf-red);
+}
+
+.pf-toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 640px) {
+  .pf-form-grid,
+  .pf-team-slot-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.pf-team-members {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pf-team-member-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px 3px 4px;
+  background: var(--pf-bg);
+  border: 1px solid var(--pf-border);
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--pf-ink-2);
+}
+
+.pf-team-member-chip img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+.pf-types-row {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+/* Pagination */
+.pf-pagination {
+  padding: 12px 18px;
+  border-top: 1px solid var(--pf-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12.5px;
+  color: var(--pf-muted);
+  flex-wrap: wrap;
+}
+
+.pf-pagination-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Section switching */
+.pf-section {
+  display: none;
+}
+
+.pf-section.active {
+  display: block;
+}
+
+/* Featured Teams cards */
+.pf-team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 14px;
+}
+
+.pf-team-card {
+  border: 1px solid var(--pf-border);
+  border-radius: var(--pf-radius);
+  padding: 16px;
+  background: var(--pf-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pf-rental-code {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--pf-font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--pf-band);
+  color: #FFFFFF;
+  padding: 3px 9px;
+  border-radius: 5px;
+  letter-spacing: 0.04em;
+}
+
+/* Types & Natures */
+.pf-type-swatch-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+  gap: 10px;
+}
+
+.pf-type-swatch {
+  border: 1px solid var(--pf-border);
+  border-radius: var(--pf-radius-sm);
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: var(--pf-surface);
+}
+
+.pf-swatch-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+/* Empty & Loading */
+.pf-state {
+  padding: 40px 20px;
+  text-align: center;
+  color: var(--pf-muted);
+  font-size: 13.5px;
+}
+
+/* Modal / Detail Inspector */
+.pf-modal-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(24, 24, 27, 0.45);
+  z-index: 60;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.pf-modal-backdrop.open {
+  display: flex;
+}
+
+.pf-modal {
+  width: 100%;
+  max-width: 560px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--pf-surface);
+  border: 1px solid var(--pf-border);
+  border-radius: var(--pf-radius-lg);
+  box-shadow: var(--pf-shadow-md);
+}
+
+.pf-modal-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--pf-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  position: sticky;
+  top: 0;
+  background: var(--pf-surface);
+}
+
+.pf-modal-body {
+  padding: 20px;
+}
+
+.pf-stat-bar-row {
+  display: grid;
+  grid-template-columns: 96px 42px 1fr;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 9px;
+  font-size: 12.5px;
+}
+
+.pf-stat-track {
+  height: 8px;
+  background: var(--pf-bg);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--pf-border);
+}
+
+.pf-stat-fill {
+  height: 100%;
+  background: var(--pf-red);
+  border-radius: 999px;
+}
+
+/* Pokemon Image Gallery (Modal) */
+.pf-gallery-strip {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 0 0 18px;
+}
+
+.pf-gallery-thumb {
+  width: 52px;
+  height: 52px;
+  padding: 4px;
+  background: var(--pf-bg);
+  border: 1.5px solid var(--pf-border);
+  border-radius: 8px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.12s ease, background 0.12s ease;
+}
+
+.pf-gallery-thumb:hover {
+  border-color: var(--pf-border-strong);
+}
+
+.pf-gallery-thumb.active {
+  border-color: var(--pf-red);
+  background: var(--pf-red-soft);
+}
+
+.pf-gallery-thumb img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+/* Notice banner */
+.pf-notice {
+  background: var(--pf-red-soft);
+  border: 1px solid var(--pf-red-border);
+  color: var(--pf-ink-2);
+  border-radius: var(--pf-radius);
+  padding: 12px 16px;
+  font-size: 13px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.pf-notice strong {
+  color: var(--pf-red-dark);
+}
+
+/* ==========================================================================
+   Login Page
+   ========================================================================== */
+
+.pf-auth-page {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  background: var(--pf-surface);
+}
+
+.pf-auth-visual {
+  background: var(--pf-red);
+  color: #FFFFFF;
+  padding: 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+
+.pf-auth-visual::after {
+  content: "";
+  position: absolute;
+  right: -90px;
+  bottom: -90px;
+  width: 420px;
+  height: 420px;
+  background: url("/static/images/pokeball-logo.svg") no-repeat center / contain;
+  opacity: 0.16;
+  pointer-events: none;
+}
+
+.pf-auth-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+  z-index: 1;
+}
+
+.pf-auth-brand-img {
+  width: 40px;
+  height: 40px;
+  background: #FFFFFF;
+  border-radius: 50%;
+  padding: 2px;
+}
+
+.pf-auth-copy {
+  position: relative;
+  z-index: 1;
+  max-width: 440px;
+}
+
+.pf-auth-copy h1 {
+  margin: 0 0 12px;
+  font-size: 32px;
+  line-height: 1.18;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+
+.pf-auth-copy p {
+  margin: 0;
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.6;
+}
+
+.pf-auth-meta {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: 24px;
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.pf-auth-meta strong {
+  display: block;
+  font-family: var(--pf-font-mono);
+  font-size: 18px;
+  color: #FFFFFF;
+  margin-bottom: 2px;
+}
+
+.pf-auth-form-side {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 28px;
+  background: var(--pf-bg);
+}
+
+.pf-auth-card {
+  width: 100%;
+  max-width: 400px;
+  background: var(--pf-surface);
+  border: 1px solid var(--pf-border);
+  border-top: 4px solid var(--pf-red);
+  border-radius: var(--pf-radius-lg);
+  padding: 32px;
+  box-shadow: var(--pf-shadow-sm);
+}
+
+.pf-auth-card-head {
+  margin-bottom: 24px;
+}
+
+.pf-auth-card-head h2 {
+  margin: 0 0 6px;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--pf-ink);
+}
+
+.pf-auth-card-head p {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--pf-muted);
+}
+
+.pf-field {
+  margin-bottom: 16px;
+}
+
+.pf-field label {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--pf-ink-2);
+  margin-bottom: 6px;
+}
+
+.pf-field .pf-input {
+  width: 100%;
+  height: 40px;
+}
+
+.pf-alert {
+  padding: 10px 12px;
+  border-radius: var(--pf-radius-sm);
+  font-size: 13px;
+  margin-bottom: 14px;
+  border: 1px solid transparent;
+}
+
+.pf-alert-danger {
+  background: var(--pf-red-soft);
+  border-color: var(--pf-red-border);
+  color: var(--pf-red-dark);
+}
+
+.pf-alert-success {
+  background: var(--pf-green-soft);
+  border-color: #BBF7D0;
+  color: var(--pf-green);
+}
+
+.d-none {
+  display: none !important;
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  .pf-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pf-grid-2,
+  .pf-grid-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 860px) {
+  .pf-sidebar {
+    transform: translateX(-100%);
+  }
+
+  .pf-sidebar.open {
+    transform: translateX(0);
+    box-shadow: var(--pf-shadow-md);
+  }
+
+  .pf-main {
+    margin-left: 0;
+  }
+
+  .pf-mobile-toggle {
+    display: inline-flex;
+  }
+
+  .pf-admin-email {
+    display: none;
+  }
+
+  .pf-content {
+    padding: 16px;
+  }
+
+  .pf-topbar {
+    padding: 0 16px;
+  }
+
+  .pf-hero {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .pf-auth-page {
+    grid-template-columns: 1fr;
+  }
+
+  .pf-auth-visual {
+    padding: 28px 24px;
+  }
+
+  .pf-auth-copy h1 {
+    font-size: 24px;
+  }
+
+  .pf-auth-meta {
+    margin-top: 20px;
+  }
+}

@@ -4,12 +4,13 @@ from datetime import datetime, timezone
 from app.extensions import db
 
 
+
 class Pokemon(db.Model):
     __tablename__ = "pokemon"
 
     id = db.Column(db.Integer, primary_key=True)
 
-    # ID gốc từ nguồn dữ liệu, ví dụ Pokedex number
+    # ID gốc từ nguồn dữ liệu
     national_id = db.Column(
         db.Integer,
         nullable=False,
@@ -22,13 +23,16 @@ class Pokemon(db.Model):
     description = db.Column(db.Text)
     genus = db.Column(db.String(100))
 
-    height = db.Column(db.Float)  # decimeters hoặc đơn vị nguồn
-    weight = db.Column(db.Float)  # hectograms hoặc đơn vị nguồn
+    # Chiều cao (mét) và cân nặng (kg)
+    height = db.Column(db.Float)
+    weight = db.Column(db.Float)
 
     generation = db.Column(db.Integer, index=True)
 
+    # Hình ảnh
     sprite_url = db.Column(db.String(500))
     image_url = db.Column(db.String(500))
+    image_urls = db.Column(db.JSON, default=list)
 
     is_legendary = db.Column(db.Boolean, default=False)
     is_mythical = db.Column(db.Boolean, default=False)

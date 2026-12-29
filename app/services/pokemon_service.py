@@ -5,6 +5,10 @@ def serialize_pokemon(pokemon):
     pokemon_types = PokemonRepository.get_types(pokemon.id)
     pokemon_stats = PokemonRepository.get_stats(pokemon.id)
 
+    image_urls = pokemon.image_urls if isinstance(pokemon.image_urls, list) else []
+    if not image_urls and pokemon.image_url:
+        image_urls = [pokemon.image_url]
+
     return {
         "id": pokemon.id,
         "national_id": pokemon.national_id,
@@ -12,7 +16,8 @@ def serialize_pokemon(pokemon):
         "slug": pokemon.slug,
         "height": pokemon.height,
         "weight": pokemon.weight,
-        "image_url": pokemon.image_url,
+        "image_url": pokemon.image_url or (image_urls[0] if image_urls else None),
+        "image_urls": image_urls,
         "sprite_url": pokemon.sprite_url,
         "is_legendary": pokemon.is_legendary,
         "is_mythical": pokemon.is_mythical,

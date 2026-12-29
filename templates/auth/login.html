@@ -1,256 +1,159 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>PokeForge | Admin Login</title>
-
-    <link
-        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
-        rel="stylesheet"
-    >
-
-    <style>
-        body {
-            min-height: 100vh;
-            background: #101820;
-            color: #f5f5f5;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-        }
-
-        .login-card {
-            width: 100%;
-            max-width: 420px;
-            padding: 36px;
-            background: #1b2733;
-            border: 1px solid #344453;
-            border-radius: 16px;
-        }
-
-        .brand {
-            color: #ff6b4a;
-            font-weight: 800;
-            letter-spacing: 1px;
-        }
-
-        .form-control {
-            background: #101820;
-            border-color: #344453;
-            color: white;
-            padding: 12px;
-        }
-
-        .form-control:focus {
-            background: #101820;
-            color: white;
-            border-color: #ff6b4a;
-            box-shadow: 0 0 0 0.2rem rgb(255 107 74 / 15%);
-        }
-
-        .btn-primary {
-            background: #ff6b4a;
-            border-color: #ff6b4a;
-            color: #101820;
-            font-weight: 700;
-            padding: 12px;
-        }
-
-        .btn-primary:hover {
-            background: #ff856b;
-            border-color: #ff856b;
-            color: #101820;
-        }
-
-        .btn:disabled {
-            opacity: 0.7;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PokeForge | Đăng nhập Quản trị</title>
+  <link rel="icon" type="image/svg+xml" href="/static/images/pokeball-logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/admin.css">
 </head>
-
 <body>
+  <div class="pf-auth-page">
+    <section class="pf-auth-visual">
+      <div class="pf-auth-brand">
+        <img src="/static/images/pokeball-logo.svg" alt="PokeForge Pokéball Logo" class="pf-auth-brand-img">
+        <div class="pf-brand-text">
+          <span class="pf-brand-name" style="color:#fff;font-size:18px;">POKEFORGE</span>
+          <span class="pf-brand-sub" style="color:rgba(255,255,255,0.8);">Administration Console</span>
+        </div>
+      </div>
 
-    <main class="login-card">
+      <div class="pf-auth-copy">
+        <h1>Trung tâm quản trị dữ liệu Pokémon</h1>
+        <p>
+          Theo dõi dữ liệu Pokédex, chiêu thức, đặc tính, vật phẩm và đội hình nổi bật của hệ thống PokeForge trong một giao diện gọn gàng và nhất quán.
+        </p>
+      </div>
 
-        <div class="text-center mb-4">
-            <h2 class="brand">POKEFORGE</h2>
-            <p class="text-secondary mb-0">Administration Portal</p>
+      <div class="pf-auth-meta">
+        <div>
+          <strong>REST</strong>
+          API v1 Connected
+        </div>
+        <div>
+          <strong>Firebase</strong>
+          Role-verified Auth
+        </div>
+        <div>
+          <strong>SQLite</strong>
+          Live Dataset
+        </div>
+      </div>
+    </section>
+
+    <section class="pf-auth-form-side">
+      <main class="pf-auth-card">
+        <div class="pf-auth-card-head">
+          <h2>Đăng nhập Admin</h2>
+          <p>Sử dụng tài khoản quản trị đã xác minh email.</p>
         </div>
 
-        <h5 class="mb-4">Sign in to your account</h5>
-
         <form id="loginForm">
+          <div class="pf-field">
+            <label for="email">Email</label>
+            <input type="email" class="pf-input" id="email" placeholder="admin@example.com" autocomplete="email" required>
+          </div>
 
-            <div class="mb-3">
-                <label for="email" class="form-label">Email</label>
+          <div class="pf-field">
+            <label for="password">Mật khẩu</label>
+            <input type="password" class="pf-input" id="password" placeholder="Nhập mật khẩu" autocomplete="current-password" required>
+          </div>
 
-                <input
-                    type="email"
-                    class="form-control"
-                    id="email"
-                    placeholder="admin@example.com"
-                    autocomplete="username"
-                    required
-                >
-            </div>
+          <div id="errorMessage" class="pf-alert pf-alert-danger d-none" role="alert"></div>
 
-            <div class="mb-3">
-                <label for="password" class="form-label">Password</label>
+          <button type="submit" id="loginButton" class="pf-btn pf-btn-primary" style="width:100%;height:40px;">
+            Đăng nhập
+          </button>
 
-                <input
-                    type="password"
-                    class="form-control"
-                    id="password"
-                    placeholder="Enter password"
-                    autocomplete="current-password"
-                    required
-                >
-            </div>
-
-            <div
-                id="errorMessage"
-                class="alert d-none"
-                role="alert"
-            ></div>
-
-            <button
-                type="submit"
-                id="loginButton"
-                class="btn btn-primary w-100"
-            >
-                Sign In
-            </button>
-
-            <button
-                type="button"
-                id="resendVerificationButton"
-                class="btn btn-outline-warning w-100 mt-3 d-none"
-            >
-                Resend Verification Email
-            </button>
-
+          <button type="button" id="resendVerificationButton" class="pf-btn pf-btn-outline d-none" style="width:100%;height:38px;margin-top:10px;">
+            Gửi lại email xác minh
+          </button>
         </form>
 
-        <p class="text-secondary text-center small mt-4 mb-0">
-            PokeForge Admin Management System
+        <p style="margin:20px 0 0;text-align:center;font-size:12px;color:var(--pf-muted);">
+          PokeForge Admin Management System
         </p>
+      </main>
+    </section>
+  </div>
 
-    </main>
+  <script type="module">
+    import {
+      login,
+      sendVerificationEmail
+    } from "/static/js/auth.js";
 
-    <script type="module">
+    const form = document.getElementById("loginForm");
+    const button = document.getElementById("loginButton");
+    const errorMessage = document.getElementById("errorMessage");
+    const resendButton = document.getElementById("resendVerificationButton");
 
-        import {
-            login,
-            sendVerificationEmail
-        } from "/static/js/auth.js";
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
 
-        const form = document.getElementById("loginForm");
-        const button = document.getElementById("loginButton");
-        const errorMessage = document.getElementById("errorMessage");
-        const resendButton = document.getElementById(
-            "resendVerificationButton"
-        );
+      button.disabled = true;
+      button.textContent = "Đang đăng nhập...";
+      errorMessage.className = "pf-alert pf-alert-danger d-none";
+      resendButton.classList.add("d-none");
 
-        // Display message
-        function showMessage(message, type = "danger") {
-            errorMessage.textContent = message;
-            errorMessage.className = `alert alert-${type}`;
+      try {
+        const email = document.getElementById("email").value.trim();
+        const password = document.getElementById("password").value;
+
+        const user = await login(email, password);
+
+        if (user.role !== "admin") {
+          throw new Error("Tài khoản của bạn không có quyền quản trị.");
         }
 
-        // Login
-        form.addEventListener("submit", async (event) => {
-            event.preventDefault();
+        window.location.replace("/admin/");
 
-            button.disabled = true;
-            button.textContent = "Signing in...";
+      } catch (error) {
+        errorMessage.textContent =
+          error.code === "auth/invalid-credential"
+            ? "Email hoặc mật khẩu không chính xác."
+            : error.message || "Đăng nhập thất bại.";
 
-            errorMessage.className = "alert d-none";
-            resendButton.classList.add("d-none");
+        errorMessage.className = "pf-alert pf-alert-danger";
 
-            try {
-                const email = document
-                    .getElementById("email")
-                    .value
-                    .trim();
+        if (error.code === "auth/email-not-verified") {
+          resendButton.classList.remove("d-none");
+        }
 
-                const password = document
-                    .getElementById("password")
-                    .value;
+      } finally {
+        button.disabled = false;
+        button.textContent = "Đăng nhập";
+      }
+    });
 
-                const user = await login(email, password);
+    resendButton.addEventListener("click", async () => {
+      resendButton.disabled = true;
+      resendButton.textContent = "Đang gửi...";
 
-                if (!user || user.role !== "admin") {
-                    throw new Error(
-                        "You do not have administrator permission."
-                    );
-                }
+      try {
+        await sendVerificationEmail();
 
-                // Login successful
-                window.location.replace("/admin/");
+        errorMessage.textContent =
+          "Đã gửi email xác minh. Vui lòng kiểm tra hộp thư đến và thư rác (Spam).";
+        errorMessage.className = "pf-alert pf-alert-success";
 
-            } catch (error) {
-                console.error("[LOGIN ERROR]", error);
+      } catch (error) {
+        console.error("[AUTH]", error);
 
-                const message = error.message || "Login failed.";
+        errorMessage.textContent =
+          error.code === "auth/too-many-requests"
+            ? "Bạn đã gửi yêu cầu quá nhiều lần. Vui lòng chờ vài phút rồi thử lại."
+            : `${error.code || "Error"}: ${error.message}`;
+        errorMessage.className = "pf-alert pf-alert-danger";
 
-                if (error.code === "auth/invalid-credential") {
-                    showMessage("Invalid email or password.");
-
-                } else if (
-                    message.includes("Email chưa được xác minh")
-                ) {
-                    showMessage(
-                        "Your email has not been verified. Please verify your email before signing in."
-                    );
-
-                    resendButton.classList.remove("d-none");
-
-                } else {
-                    showMessage(message);
-                }
-
-            } finally {
-                button.disabled = false;
-                button.textContent = "Sign In";
-            }
-        });
-
-        // Resend verification email
-        resendButton.addEventListener("click", async () => {
-
-            resendButton.disabled = true;
-            resendButton.textContent = "Sending...";
-
-            try {
-                await sendVerificationEmail();
-
-                showMessage(
-                    "Verification email sent successfully. Please check your inbox and spam folder.",
-                    "success"
-                );
-
-            } catch (error) {
-                console.error("[VERIFICATION ERROR]", error);
-
-                let message = error.message || "Unable to send verification email.";
-
-                if (error.code === "auth/too-many-requests") {
-                    message = "Too many requests. Please wait a few minutes.";
-                }
-
-                showMessage(message, "danger");
-
-            } finally {
-                resendButton.disabled = false;
-                resendButton.textContent = "Resend Verification Email";
-            }
-        });
-
-    </script>
-
+      } finally {
+        resendButton.disabled = false;
+        resendButton.textContent = "Gửi lại email xác minh";
+      }
+    });
+  </script>
 </body>
 </html>

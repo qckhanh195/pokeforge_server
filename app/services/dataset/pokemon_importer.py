@@ -1,3 +1,4 @@
+
 from app.extensions import db
 from app.models import Pokemon, Type, PokemonType, PokemonStat
 
@@ -5,7 +6,8 @@ from app.services.dataset.normalizers import (
     normalize_slug,
     normalize_types,
     normalize_integer,
-    normalize_float,
+    normalize_measurement,
+    normalize_image_urls,
 )
 
 
@@ -58,9 +60,48 @@ def import_pokemon_record(record):
             record["national_id"]
         )
 
-    # Import các chỉ số cơ bản
+    # Cập nhật chiều cao: lưu theo mét.
+    height = normalize_measurement(
+        record.get("height"),
+        measurement_type="height",
+    )
+
+    if height is not None:
+        pokemon.height = height
+
+    # Cập nhật cân nặng: lưu theo kg.
+    weight = normalize_measurement(
+        record.get("weight"),
+        measurement_type="weight",
+    )
+
+    if weight is not None:
+        pokemon.weight = weight
+
+    # Cập nhật hình ảnh.
+    image_urls = normalize_image_urls(
+        record.get("image_urls")
+    )
+
+    # Hỗ trợ cả dataset chỉ có image_url.
+    single_image_url = normalize_image_urls(
+        record.get("image_url")
+    )
+
+    # Gộp danh sách ảnh, giữ thứ tự và loại bỏ URL trùng.
+    merged_image_urls = list(dict.fromkeys(
+        image_urls + single_image_url
+    ))
+
+    if merged_image_urls:
+        pokemon.image_urls = merged_image_urls
+        pokemon.image_url = merged_image_urls[0]
+
+    # Cập nhật các chỉ số cơ bản.
     for source_field, stat_name in STAT_FIELDS.items():
-        stat_value = normalize_integer(record.get(source_field))
+        stat_value = normalize_integer(
+            record.get(source_field)
+        )
 
         if stat_value is None:
             continue
@@ -80,30 +121,24 @@ def import_pokemon_record(record):
         else:
             stat.base_value = stat_value
 
-    # Đồng bộ Pokémon Types
-    PokemonType.query.filter_by(
-        pokemon_id=pokemon.id
-    ).delete(synchronize_session=False)
+    # Đồng bộ Pokémon Types.
+    types = normalize_types(record.get("types"))
 
-    for slot, type_name in enumerate(
-        normalize_types(record.get("types")),
-        start=1,
-    ):
-        pokemon_type = get_or_create_type(type_name)
+    if types:
+        PokemonType.query.filter_by(
+            pokemon_id=pokemon.id
+        ).delete(synchronize_session=False)
 
-        db.session.add(
-            PokemonType(
-                pokemon_id=pokemon.id,
-                type_id=pokemon_type.id,
-                slot=slot,
+        for slot, type_name in enumerate(types, start=1):
+            pokemon_type = get_or_create_type(type_name)
+
+            db.session.add(
+                PokemonType(
+                    pokemon_id=pokemon.id,
+                    type_id=pokemon_type.id,
+                    slot=slot,
+                )
             )
-        )
-
-    # Đồng bộ weight nếu dataset cung cấp
-    weight = normalize_float(record.get("weight"))
-
-    if weight is not None:
-        pokemon.weight = weight
 
     return pokemon
 

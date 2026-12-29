@@ -88,6 +88,7 @@ def import_moves(records):
     return success
 
 
+
 def import_items(records):
     success = 0
 
@@ -109,6 +110,20 @@ def import_items(records):
         item.category = normalize_text(record.get("category"))
         item.vp = normalize_integer(record.get("vp"))
         item.description = record.get("description")
+
+        # Đồng bộ hình ảnh.
+        image_url = normalize_text(record.get("image_url"))
+
+        # Nếu image_url không có, lấy ảnh đầu tiên trong image_urls.
+        if not image_url:
+            image_urls = record.get("image_urls") or []
+
+            if isinstance(image_urls, list) and image_urls:
+                image_url = normalize_text(image_urls[0])
+
+        # Không ghi đè ảnh cũ nếu dataset không có URL mới.
+        if image_url and image_url.startswith(("https://", "http://")):
+            item.image_url = image_url
 
         success += 1
 
