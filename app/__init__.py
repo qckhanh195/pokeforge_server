@@ -21,11 +21,15 @@ def create_app(config_class=Config):
 
     db.init_app(flask_app)
     migrate.init_app(flask_app, db)
+    cors_origins = flask_app.config.get("CORS_ORIGINS", ["*"])
+    allow_credentials = "*" not in cors_origins
     cors.init_app(
         flask_app,
-        resources={r"/api/*": {"origins": "*"}},
+        resources={r"/api/*": {"origins": cors_origins}},
         allow_headers=["Content-Type", "Authorization"],
         methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+        supports_credentials=allow_credentials,
+        max_age=600,
     )
 
     # Initialize Firebase

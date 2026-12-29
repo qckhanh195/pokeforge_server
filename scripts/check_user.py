@@ -25,7 +25,7 @@ with app.app_context():
     print("UID:", firebase_user.uid)
     print("Email Verified:", firebase_user.email_verified)
 
-    print("\n=== SQLITE ===")
+    print("\n=== POSTGRESQL ===")
 
     users = User.query.filter(
         db.func.lower(User.email) == email

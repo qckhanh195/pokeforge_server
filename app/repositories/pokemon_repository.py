@@ -34,14 +34,15 @@ class PokemonRepository:
 
             query = query.filter(or_(*conditions))
 
-        # Filter theo Type
+        # Filter theo Type (dùng subquery để tránh DISTINCT trên cột JSON ở PostgreSQL)
         if type_name:
-            query = (
-                query
-                .join(PokemonType)
-                .join(Type)
-                .filter(Type.slug == type_name.lower())
+            type_slug = type_name.strip().lower()
+            matching_ids = (
+                db.session.query(PokemonType.pokemon_id)
+                .join(Type, PokemonType.type_id == Type.id)
+                .filter(Type.slug == type_slug)
             )
+            query = query.filter(Pokemon.id.in_(matching_ids))
 
         # Filter Legendary
         if legendary is not None:
@@ -69,12 +70,9 @@ class PokemonRepository:
         )
 
         if order == "desc":
-            query = query.order_by(sort_column.desc())
+            query = query.order_by(sort_column.desc(), Pokemon.id.desc())
         else:
-            query = query.order_by(sort_column.asc())
-
-        # Tránh bản ghi lặp khi JOIN
-        query = query.distinct()
+            query = query.order_by(sort_column.asc(), Pokemon.id.asc())
 
         return query.paginate(
             page=page,

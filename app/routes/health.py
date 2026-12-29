@@ -24,7 +24,7 @@ def database_check():
         return jsonify({
             "status": "success",
             "message": "Database connection successful",
-            "database": "SQLite"
+            "database": "PostgreSQL"
         }), 200
 
     except Exception:

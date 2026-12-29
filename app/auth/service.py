@@ -23,7 +23,7 @@ def sync_user_from_firebase(decoded_token):
         firebase_uid=firebase_uid
     ).first()
 
-    # 2. Nếu UID chưa tồn tại, tìm tài khoản SQLite theo email
+    # 2. Nếu UID chưa tồn tại, tìm tài khoản PostgreSQL theo email
     if user is None and email:
         existing_email = User.query.filter(
             db.func.lower(User.email) == email

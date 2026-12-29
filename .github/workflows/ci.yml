@@ -32,7 +32,7 @@ jobs:
       - name: Smoke test Flask app & CORS
         env:
           SECRET_KEY: ci-test-secret
-          DATABASE_PATH: /tmp/pokeforge_ci.db
+          DATABASE_URL: postgresql://ci:ci@localhost:5432/pokeforge_ci
         run: |
           python - <<'EOF'
           from app import create_app
