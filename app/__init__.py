@@ -1,5 +1,5 @@
 
-from flask import Flask, jsonify
+from flask import Flask, jsonify, send_from_directory
 from app.auth.firebase import init_firebase
 from app.config import Config
 from app.extensions import db, migrate, cors
@@ -67,5 +67,9 @@ def create_app(config_class=Config):
             "message": "PokeForge API is running",
             "version": "1.0.0"
         })
+
+    @flask_app.get("/privacy-policy")
+    def privacy_policy():
+        return send_from_directory(str(BASE_DIR / "docs"), "privacy-policy.html")
 
     return flask_app
