@@ -54,4 +54,4 @@ PokeForge is an unofficial, non-commercial fan utility. Pokémon and all related
 If this policy changes, we will update the effective date at the top of this page. For questions or data requests, contact:
 
 - Email: qckhanh205@gmail.com
-- Source: https://github.com/qckhanh195/pokeforge_mobile
+- Source: https://github.com/23t1020028-cloud/pokeforge_mobile
