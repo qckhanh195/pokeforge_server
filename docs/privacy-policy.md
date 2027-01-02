@@ -18,7 +18,7 @@ PokeForge does not access your location, contacts, camera, microphone, photos, S
 
 ## 2. Android Permissions
 
-The Android build requests a single permission: `android.permission.INTERNET`, used to fetch Pokédex data, sprites, featured teams, and optional account authentication.
+The Android build requests standard network permissions: `android.permission.INTERNET`, `android.permission.ACCESS_NETWORK_STATE`, and `android.permission.ACCESS_WIFI_STATE`, used to check connectivity, fetch Pokédex data, sprites, and featured teams, and authenticate optional user accounts.
 
 ## 3. How Data Is Used
 
